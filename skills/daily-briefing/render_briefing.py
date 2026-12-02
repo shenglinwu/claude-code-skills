@@ -29,7 +29,7 @@ import json
 import sys
 
 CSS = """/* Hallmark · shape: Index-First · genre: editorial · theme: Loom (deal 3/3, seed daily-tech-news-digest-09bf·62e8f143·2026-12-02·r0) · redesign: full · copy: verbatim
- * hero: Ledge, the masthead sits low on the ink rule over the day's contents · nav: edge-aligned category row, sticky, ink rule under · footer: none, the last story ends the page · imagery: none · signature: the day's headlines as a ruled contents page on the first screen · loom: ecru, dark mode ink
+ * hero: Ledge, the masthead sits low on the ink rule over the day's contents · nav: edge-aligned, a home link to the contents then the category row, sticky, ink rule under · footer: none, the last story ends the page · imagery: none · signature: the day's headlines as a ruled contents page on the first screen · loom: ecru, dark mode warm charcoal
  * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a contents page fits any digest; made it this one by numbering every story once and running the number through index, margin and anchor */
 /* Hallmark · waive 44c · Index-First, the contents section starts at 321px on the same first screen · forty headlines are why a reader opens the briefing, so the masthead stays short and the contents fill the fold */
@@ -54,10 +54,10 @@ CSS = """/* Hallmark · shape: Index-First · genre: editorial · theme: Loom (d
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-paper: oklch(19% 0.01 60); --color-paper-2: oklch(23.5% 0.012 62); --color-paper-3: oklch(28% 0.014 64);
-    --color-ink: oklch(93% 0.014 85); --color-ink-2: oklch(86% 0.014 85); --color-muted: oklch(73% 0.016 75);
-    --color-rule: oklch(32% 0.014 64); --color-rule-ink: oklch(93% 0.014 85);
-    --color-accent: oklch(80% 0.075 267); --color-accent-2: oklch(87% 0.06 267); --color-accent-ink: oklch(19% 0.01 60); --color-focus: oklch(80% 0.11 267);
+    --color-paper: oklch(28% 0.012 65); --color-paper-2: oklch(32.5% 0.014 66); --color-paper-3: oklch(37% 0.016 68);
+    --color-ink: oklch(87% 0.014 85); --color-ink-2: oklch(81% 0.014 85); --color-muted: oklch(71% 0.016 75);
+    --color-rule: oklch(39% 0.014 66); --color-rule-ink: oklch(66% 0.014 80);
+    --color-accent: oklch(79% 0.07 267); --color-accent-2: oklch(85% 0.06 267); --color-accent-ink: oklch(28% 0.012 65); --color-focus: oklch(79% 0.1 267);
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -80,6 +80,8 @@ a:active { color: var(--color-accent-2); }
 .topnav a { display: inline-flex; align-items: baseline; gap: var(--space-xs); padding-block: var(--space-sm); font-size: var(--text-sm); font-weight: 500; text-decoration: none; border-bottom: var(--rule-ink) solid transparent; margin-bottom: calc(-1 * var(--rule-ink)); }
 .topnav a:hover { border-bottom-color: var(--color-accent); }
 .topnav b { font-weight: 400; color: var(--color-muted); }
+.topnav .home { align-items: center; padding-inline-end: var(--space-lg); border-inline-end: var(--rule-hair) solid var(--color-rule); }
+.topnav .home svg { width: 16px; height: 16px; flex: none; }
 
 .mast { padding-block: var(--section-gap-s) var(--space-lg); }
 .mast-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap-columns); align-items: end; padding-bottom: var(--space-lg); border-bottom: var(--rule-ink) solid var(--color-rule-ink); }
@@ -138,6 +140,25 @@ a:active { color: var(--color-accent-2); }
 """
 
 
+# Back to the masthead and the contents list; the house is drawn in the text colour.
+HOME = (
+    '<li><a class="home" href="#top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
+    'stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5"/><path d="M3.5 6.5V13.5h9V6.5"/>'
+    '<path d="M6.5 13.5v-4h3v4"/></svg>目錄</a></li>'
+)
+
+# A folded newspaper: masthead bar, a picture block and column lines, in the page's indigo on ecru.
+FAVICON = "data:image/svg+xml," + (
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
+    "<path d='M4 6h20v20H7a3 3 0 0 1-3-3z' fill='%23f4efe5' stroke='%23283372' stroke-width='2' stroke-linejoin='round'/>"
+    "<path d='M24 11h4v12a3 3 0 0 1-3 3h-1' fill='%23f4efe5' stroke='%23283372' stroke-width='2' stroke-linejoin='round'/>"
+    "<rect x='7.5' y='9' width='13' height='3.5' fill='%23283372'/>"
+    "<rect x='7.5' y='15' width='6' height='6' fill='%23283372' opacity='.4'/>"
+    "<path d='M15.5 15.5h5M15.5 18.5h5M15.5 21.5h5' stroke='%23283372' stroke-width='1.5'/>"
+    "</svg>"
+)
+
+
 def e(text):
     return html.escape(str(text), quote=True)
 
@@ -189,9 +210,9 @@ def render(data):
     desc = f"{title}：涵蓋時間 {window}，共 {count} 則"
     return (
         f'<!doctype html><html lang="{e(data.get("lang", "zh-Hant-TW"))}"><head><meta charset="utf-8">'
-        f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><link rel="icon" href="{FAVICON}">'
         f'<meta name="description" content="{e(desc)}"><style>\n{CSS}</style></head>\n<body>\n'
-        f'<nav class="topnav" aria-label="分類"><ul class="container">{"".join(nav)}</ul></nav>\n'
+        f'<nav class="topnav" aria-label="分類"><ul class="container">{HOME}{"".join(nav)}</ul></nav>\n'
         f'<header class="mast container" id="top"><div class="mast-head"><h1>{h1}</h1>'
         f'<div class="mast-facts"><p class="win">涵蓋時間：{e(window)}</p><p class="count">共 {count} 則</p></div></div></header>\n'
         f'<section class="contents container" aria-label="目錄"><div class="index">{"".join(index)}</div></section>\n'
