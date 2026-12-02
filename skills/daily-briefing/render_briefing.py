@@ -26,6 +26,7 @@ The design (Hallmark, Loom theme) lives in CSS below; change it here, not per ru
 """
 import html
 import json
+import re
 import sys
 
 CSS = """/* Hallmark · shape: Index-First · genre: editorial · theme: Loom (deal 3/3, seed daily-tech-news-digest-09bf·62e8f143·2026-12-02·r0) · redesign: full · copy: verbatim
@@ -173,6 +174,72 @@ def e(text):
     return html.escape(str(text), quote=True)
 
 
+# Chinese text takes full-width punctuation. The fields below are written in the output
+# language; original_title, source and links are left exactly as published.
+ZH_FIELDS = ("title", "note")
+ZH_LIST_FIELDS = ("summary", "advice")
+CJK = "\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef"
+FULL = {",": "，", ":": "：", ";": "；", "?": "？", "!": "！"}
+_MARK = re.compile(rf"(?<=[{CJK}%])[,:;?!]|[,:;?!](?=[{CJK}])")
+_PAREN = re.compile(rf"\(([^()]+)\)")
+_CJK_CHAR = re.compile(rf"[{CJK}]")
+# What may stay ASCII: numbers and times (1,000 / 08:58), URLs, empty calls like lead().
+_ALLOWED = re.compile(r"\d[,:]\d|://|\(\)")
+
+
+def fix_punct(text):
+    """Turn ASCII , : ; ? ! ( ) into full-width where they clearly sit in Chinese text.
+
+    A mark is changed when it touches a Chinese character or follows a percent sign. A pair of parentheses is changed
+    when it holds Chinese or touches Chinese on either side, so code such as lead() and
+    REPACK (CONCURRENTLY) keeps its ASCII form.
+    """
+    text = _MARK.sub(lambda m: FULL[m.group()], text)
+
+    def paren(m):
+        before = text[m.start() - 1] if m.start() else ""
+        after = text[m.end()] if m.end() < len(text) else ""
+        if _CJK_CHAR.search(m.group(1)) or _CJK_CHAR.match(before) or _CJK_CHAR.match(after):
+            return f"（{m.group(1)}）"
+        return m.group()
+
+    for _ in range(3):  # nested or adjacent pairs settle in a pass or two
+        new = _PAREN.sub(paren, text)
+        if new == text:
+            break
+        text = new
+    return _MARK.sub(lambda m: FULL[m.group()], text)
+
+
+def leftover_punct(text):
+    """ASCII marks still in Chinese text after fix_punct, with some context, for a person to judge."""
+    out = []
+    for m in re.finditer(r"[,:;?!()]", text):
+        a, b = max(0, m.start() - 2), m.end() + 2
+        if _ALLOWED.search(text[a:b]):
+            continue
+        out.append(text[max(0, m.start() - 12) : m.end() + 12])
+    return out
+
+
+def normalize(data):
+    """Fix punctuation in the Chinese fields; return a list of (item number, field, context) to review."""
+    if not str(data.get("lang", "zh")).startswith("zh"):
+        return []
+    review, n = [], 0
+    for cat in data["categories"]:
+        for it in cat.get("items", []):
+            n += 1
+            for f in ZH_FIELDS:
+                if it.get(f):
+                    it[f] = fix_punct(it[f])
+                    review += [(n, f, c) for c in leftover_punct(it[f])]
+            for f in ZH_LIST_FIELDS:
+                it[f] = [fix_punct(p) for p in it.get(f, [])]
+                review += [(n, f, c) for p in it[f] for c in leftover_punct(p)]
+    return review
+
+
 def render(data):
     cats = [c for c in data["categories"] if c.get("items")]
     total = sum(len(c["items"]) for c in cats)
@@ -235,5 +302,7 @@ if __name__ == "__main__":
         sys.exit("usage: render_briefing.py items.json out.html")
     with open(sys.argv[1], encoding="utf-8") as f:
         data = json.load(f)
+    for n, field, context in normalize(data):
+        print(f"check punctuation: item {n} {field}: …{context}…", file=sys.stderr)
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         f.write(render(data))
