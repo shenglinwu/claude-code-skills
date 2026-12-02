@@ -83,6 +83,7 @@ For each item:
 - **Suggestions (建議):** likely impact on an engineer and concrete next steps, such as what to check, try, patch, or watch. Keep it practical and tied to this story. This is the one place for your own judgment; mark it as advice, not fact.
 - **Links:** every source link for the item. For Google News redirect links, label them as redirects (for example "Ars Technica（Google News 轉址）").
 - **Punctuation:** in Chinese text, use full-width marks: ，：；（）？！ and 「」 for quotes, never `,` `:` `;` `(` `)` `?` `!`. Keep ASCII only where it is part of the thing itself: numbers and times (1,000, 08:58), URLs, code and commands (`lead()`, `REPACK (CONCURRENTLY)`), and names such as re:Invent. The original title stays exactly as the source published it.
+- **Technical numbers:** keep the English number form for model parameters, network speed, performance throughput, storage and data size, and similar technical quantities. Don't turn them into Chinese number words such as 萬, 億, 兆 or 千兆. Write 總參數 1.1T, not 總參數 1.1 兆; 55B 參數, not 550 億參數; Gigabit 網卡, not 千兆網卡.
 
 ### 5. Build the page
 
@@ -108,6 +109,7 @@ Before delivering, run checks in code:
 - Summary and suggestion lengths fall in range. List any that don't.
 - For Chinese output, search for common Simplified characters (such as 数据, 软件, 视频, 信息, 网络). Only original headlines quoted as-is may contain them.
 - For Chinese output, `render_briefing.py` turns ASCII punctuation into full-width where it touches Chinese text, and prints a `check punctuation:` line for each ASCII mark it was not sure about. Read each line: fix the real ones in the JSON (for example `MoE,AA` becomes `MoE，AA`) and render again; leave code, numbers and names as they are.
+- For Chinese output, search the title, summary and advice text for 萬, 億, 兆 and 千兆 next to parameters, speeds, throughput or sizes, and rewrite them in the English number form (step 4, technical numbers).
 
 ### 7. Save both files and confirm the copy
 
