@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a daily briefing from structured data into one self-contained HTML page.
+"""Render a daily briefing from structured data into one HTML page (inline CSS, fonts from Google Fonts).
 
 Usage: python3 render_briefing.py items.json briefing-YYYY-MM-DD.html
 
@@ -48,8 +48,8 @@ CSS = """/* Hallmark · shape: Index-First · genre: editorial · theme: Loom (d
   --color-ink: oklch(21% 0.012 60); --color-ink-2: oklch(31% 0.012 60); --color-muted: oklch(46% 0.014 62);
   --color-rule: oklch(83% 0.022 84); --color-rule-ink: oklch(21% 0.012 60);
   --color-accent: oklch(34% 0.115 267); --color-accent-2: oklch(43% 0.125 267); --color-accent-ink: oklch(95.5% 0.014 85); --color-focus: oklch(43% 0.15 267);
-  --font-display: "Libre Caslon Display", "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", ui-serif, Georgia, serif;
-  --font-body: "Hanken Grotesk", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Libre Caslon Display", "Iansui", "Noto Serif TC", "PMingLiU", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk", "Iansui", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
   --rule-hair: 1px; --rule-ink: 2px; --display-weight: 400; --tracking-display: -0.01em;
 }
 @media (prefers-color-scheme: dark) {
@@ -140,6 +140,16 @@ a:active { color: var(--color-accent-2); }
 """
 
 
+# Web fonts: Latin in Hanken Grotesk and Libre Caslon Display, Chinese in Iansui (芫荽).
+# Google serves Iansui in unicode-range slices, so a page loads only the characters it uses.
+# Offline, the page falls back to the system fonts in the stacks above.
+FONTS = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500'
+    '&amp;family=Iansui&amp;family=Libre+Caslon+Display&amp;display=swap">'
+)
+
 # Back to the masthead and the contents list; the house is drawn in the text colour.
 HOME = (
     '<li><a class="home" href="#top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
@@ -211,7 +221,7 @@ def render(data):
     return (
         f'<!doctype html><html lang="{e(data.get("lang", "zh-Hant-TW"))}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><link rel="icon" href="{FAVICON}">'
-        f'<meta name="description" content="{e(desc)}"><style>\n{CSS}</style></head>\n<body>\n'
+        f'<meta name="description" content="{e(desc)}">{FONTS}<style>\n{CSS}</style></head>\n<body>\n'
         f'<nav class="topnav" aria-label="分類"><ul class="container">{HOME}{"".join(nav)}</ul></nav>\n'
         f'<header class="mast container" id="top"><div class="mast-head"><h1>{h1}</h1>'
         f'<div class="mast-facts"><p class="win">涵蓋時間：{e(window)}</p><p class="count">共 {count} 則</p></div></div></header>\n'
