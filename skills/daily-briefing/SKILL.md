@@ -85,22 +85,24 @@ For each item:
 
 ### 5. Build the page
 
-Write one self-contained HTML file with inline CSS and no external scripts or fonts. Generate it with a script from structured data (a list of items) rather than by hand, so you can check counts and lengths.
+Build the page with `render_briefing.py`, which sits next to this `SKILL.md`. It holds the page design, so every briefing looks the same. Don't write the HTML or CSS by hand, and don't change the design during a run.
 
-Page layout:
+1. Write the items to a JSON file in a temporary folder, in the format shown at the top of `render_briefing.py`: `lang`, `title`, `window`, `count`, and `categories`, each with its `items` (`source`, `time`, `title`, `original_title`, `summary` paragraphs, optional `note`, `advice` paragraphs, and `links` with `label` and `url`). All strings are plain text; the script escapes them.
+2. In the working folder, run `python3 <this skill folder>/render_briefing.py <items.json> briefing-YYYY-MM-DD.html`.
 
-- A header with the title, the date, the covered window, and the item count.
-- A sticky row of category links with item counts. Suggested categories: 焦點新聞, 資安, AI 模型與研究, 開發者工具與實務, 基礎設施與能源, 產業與市場. Drop categories that end up empty.
-- One card per item, numbered within the page, holding the meta line, title, original title, summary, 建議 block (visually distinct, for example a tinted box), and links.
+What the script makes: one self-contained HTML file (inline CSS, no scripts, no web fonts) with a sticky row of category links and counts, a masthead with the title, the covered window and the item count, a numbered contents list of every headline, then one ruled section per category. Each item shows its number, source, time, title, original title, summary, note, 建議 box and links. It follows the reader's light or dark setting through `prefers-color-scheme` and works on phone and desktop.
+
+- **Categories:** suggested 焦點新聞, 資安, AI 模型與研究, 開發者工具與實務, 基礎設施與能源, 產業與市場. The script drops empty ones.
+- **Language:** set `lang` to `zh-Hant-TW` for Traditional Chinese.
+- **Thin items:** put what the summary was based on in `note`.
 
 Don't put a source-status section (來源說明) on the page. Readers don't need it. Write it to `briefing-YYYY-MM-DD.log` in the working folder instead: which feeds were read, which failed and why, which had nothing in the window, the item count, thin or merged items, and the step 6 check results.
-- Readable on phone and desktop, with support for dark mode via `prefers-color-scheme`. Use `lang="zh-Hant-TW"` for Traditional Chinese.
 
 ### 6. Check it and report
 
 Before delivering, run checks in code:
 
-- The page parses, and the number of cards matches the number of items.
+- The page parses, and the number of `<article>` elements matches the number of items.
 - No URL appears twice.
 - Summary and suggestion lengths fall in range. List any that don't.
 - For Chinese output, search for common Simplified characters (such as 数据, 软件, 视频, 信息, 网络). Only original headlines quoted as-is may contain them.
