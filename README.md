@@ -17,10 +17,11 @@ A **skill** is a folder of instructions that Claude Code loads when the task mat
 | `skills/nice-presentation/` | nice-presentation | Builds colorful 16:9 HTML slide decks in the nice-palette colors. Takes an optional base color or palette name (such as `galaxy` or `natural`), and ships with three sample decks and a small color script. |
 | `skills/prompt-clarity/` | prompt-clarity (`pc`) | Rewrites only the unclear wording of your prompt, then asks whether to run it. |
 | `skills/prompt-optimization/` | prompt-optimization (`po`) | Does a fuller prompt rewrite (success criteria, structure, scope), then asks whether to run it. |
+| `skills/summarize-to-onenote/` | summarize-to-onenote | Reads an article from a link, writes an `eli8`-style summary, and saves it as a new OneNote page (Shenglin Notebook, Summary section by default). Aptos for normal text, Microsoft JhengHei for Chinese letters, Maple Mono NF CN for code, fixed paragraph and heading spacing. Its scripts apply the fonts and spacing and then check the saved page. Needs the OneNote (Microsoft 365) MCP server. |
 | `output-styles/plain/` | Plain | Makes Claude answer in simple, short, everyday English for a non-native reader. |
 | `output-styles/eli5/` | eli5 | Makes Claude explain everything as if you know nothing about the topic, with big pictures and very few words. |
 
-The older folders have their own `README.md` with the details. For `daily-briefing`, `eli8`, `nice-document`, `nice-palette`, and `nice-presentation`, the `SKILL.md` file is the only documentation so far.
+The older folders have their own `README.md` with the details. For `daily-briefing`, `eli8`, `nice-document`, `nice-palette`, `nice-presentation`, and `summarize-to-onenote`, the `SKILL.md` file is the only documentation so far.
 
 ## How the pieces fit together
 
@@ -46,6 +47,7 @@ The older folders have their own `README.md` with the details. For `daily-briefi
    eli8 ── document by default ──▶ nice-document
         └─ presentation ────────▶ nice-presentation
    daily-briefing ── works on its own, can publish to Vercel
+   summarize-to-onenote ── writes with eli8 rules ──▶ OneNote page
 ```
 
 An output style is always on once you select it, and only one style is active at a time. The two prompt skills run only when you ask for them. The `nice-palette` skill is the default color source for anything visual. `nice-presentation` and `nice-document` take their colors from it (galaxy by default). `arch-flow-explainer` uses its blue-green colors, because diagrams need more colors than galaxy has. The presentation and document skills use only four of its colors (the base color plus orange, grape and mint), with red kept for problem tags. The older `cortex-palette` starts only when you ask for Cortex colors by name.
@@ -65,6 +67,7 @@ ln -s "$PWD/skills/nice-palette"         ~/.claude/skills/nice-palette
 ln -s "$PWD/skills/nice-presentation"    ~/.claude/skills/nice-presentation
 ln -s "$PWD/skills/prompt-clarity"       ~/.claude/skills/prompt-clarity
 ln -s "$PWD/skills/prompt-optimization"  ~/.claude/skills/prompt-optimization
+ln -s "$PWD/skills/summarize-to-onenote" ~/.claude/skills/summarize-to-onenote
 
 # output styles: the file itself, not the folder
 ln -s "$PWD/output-styles/plain/Plain.md" ~/.claude/output-styles/Plain.md
@@ -90,6 +93,7 @@ Some skills contain absolute paths that only exist on the author's machine. Fix 
 | `skills/prompt-optimization/SKILL.md` | `/mnt/c/Program Files/Vim/vim92/gvim.exe` | Same editor, same choice. |
 | `output-styles/plain/hooks/settings.json` | `/root/.claude/hooks/style-reminder.sh` | The hook script that injects the active style's checklist before every reply. |
 | `skills/daily-briefing/briefing-config.md` | Vercel project `daily-briefing` and `https://daily-briefing-puce.vercel.app` | Where the finished page is published. The first run copies this file into the working folder; set your own project there, or set "Publish to Vercel" to no. |
+| `skills/summarize-to-onenote/SKILL.md` | OneNote notebook `Shenglin Notebook`, section `Summary` | Where new summary pages go. Change the defaults table, or name another notebook and section when you run it. |
 | `skills/daily-briefing/news-sources.lst` | `web-proxy-smoky.vercel.app` | The author's own feed proxy. The end of `SKILL.md` shows how to deploy your own. |
 
 The Vim path is a Windows program reached from WSL, which is Linux running inside Windows. On a plain Linux or Mac machine, replace it with your own editor command.
@@ -141,9 +145,16 @@ claude-code-skills/
     │   ├── README.md
     │   ├── SKILL.md
     │   └── clarity-prompt.md       ← instructions read by the subagent
-    └── prompt-optimization/
-        ├── README.md
-        └── SKILL.md
+    ├── prompt-optimization/
+    │   ├── README.md
+    │   └── SKILL.md
+    └── summarize-to-onenote/
+        ├── SKILL.md
+        └── scripts/
+            ├── fonts.py            ← the font and spacing rules in one place
+            ├── style_page.py       ← adds fonts and spacing to a plain summary
+            ├── check_page.py       ← checks a saved page against the rules
+            └── restyle_page.py     ← fixes an existing page when a rule changes
 ```
 
 ## How a skill is written
