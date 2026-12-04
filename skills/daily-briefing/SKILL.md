@@ -53,7 +53,17 @@ Read every feed in `news-sources.lst`. Use whatever fetch tool the environment h
 
 Keep items whose publish date falls in the window. Convert every date to UTC before comparing, because feeds use different time zones.
 
-### 2. Pick the items
+### 2. Skim every story, then pick
+
+Pick from what each story says, not from its headline alone, because a strong story can have a dull headline.
+
+1. **Skim every item in the window.** For each one, read the opening of its text (about the first 150 words) and write a one-line gist: what happened, and why an engineer might care.
+   - When the feed carries real text (`content:encoded`, `content`, or a long `description` or `summary`), skim that. Don't open the page.
+   - When the feed gives only a headline or a blurb under about 50 words (for example Hacker News, The Hacker News, InfoQ, TechCrunch), open the article and skim its first few paragraphs. If the page can't be read, use the blurb and mark the gist "blurb only".
+   - Google News items stay headline-only, because their redirect links can't be opened. They serve as the topic signal (see below), not as skimmed stories.
+   - Opening many pages is slow. When more than about 30 pages need opening, split them across parallel helpers (subagents) if the environment has them, and have each return only its gists.
+2. **Keep the gist list.** Save it to a temporary file, one line per item: number, source, headline, gist. Choose from this list, not from the raw headlines.
+3. **Pick with the rules below.**
 
 - **Merge duplicates.** When several sources cover the same event, make it a single item and list every source link. Never list the same URL twice.
 - **Rank for the audience.** Put hands-on guides, new tools and releases, security incidents, and major industry news first. Drop event listings, job posts, and stories that matter only to consumers.
@@ -65,7 +75,7 @@ Keep items whose publish date falls in the window. Convert every date to UTC bef
 
 Many feed descriptions are too short for a 200–300 word summary.
 
-- Open the article when the feed text is thin.
+- Reuse what you read while skimming in step 2. Open the article when the feed text is still thin.
 - When the article page blocks you, check whether the feed itself carries the full text in `content:encoded`. MarkTechPost, Juejin, 36Kr, and CyberQ do, so read the feed rather than the article page for those. Simon Willison's Atom feed carries the full post in its `summary` element.
 - Simon Willison's feed mixes long posts with short link posts, quotes, and release notes. Merge the short ones into related stories or skip them, rather than giving each its own item.
 - Google News feed links are redirect addresses (`news.google.com/rss/articles/...`) that fetch tools usually can't follow. First look for the same story in the direct feeds. Search for the headline only when the topic is big and no direct feed covers it, and keep it to about 5 searches per run. If you only find coverage from other outlets, use that, and list it as an extra link.
@@ -98,7 +108,7 @@ What the script makes: one HTML file (inline CSS, no scripts; fonts from Google 
 - **Language:** set `lang` to `zh-Hant-TW` for Traditional Chinese.
 - **Thin items:** put what the summary was based on in `note`.
 
-Don't put a source-status section (來源說明) on the page. Readers don't need it. Write it to `briefing-YYYY-MM-DD.log` in the working folder instead: which feeds were read, which failed and why, which had nothing in the window, the item count, thin or merged items, and the step 6 check results.
+Don't put a source-status section (來源說明) on the page. Readers don't need it. Write it to `briefing-YYYY-MM-DD.log` in the working folder instead: which feeds were read, which failed and why, which had nothing in the window, how many items were skimmed (from feed text, from opened pages, blurb only, and headline-only), the item count, thin or merged items, and the step 6 check results.
 
 ### 6. Check it and report
 
@@ -144,7 +154,7 @@ Then tell the user:
 - the output paths (the dated file and `briefing-today.html`), and that the copy was checked
 - the Vercel result: the live URL, and that it was checked (or why the deploy was skipped or failed)
 - how many feeds were read, which failed (and the error), and which had no items in the window
-- the item count
+- how many stories were skimmed, and the item count
 - any summaries based on thin content, and any merged stories
 
 ## Setting up your own proxy
