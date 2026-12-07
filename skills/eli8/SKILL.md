@@ -1,6 +1,6 @@
 ---
 name: eli8
-description: Explain a technical topic to an engineer who is new to it, keeping real technical terms and no everyday-life analogies. Use for /eli8 <topic>, or "explain X to an engineer", "engineer-level intro to X".
+description: Explain a technical topic to an engineer who is new to it, as a short training course, keeping real technical terms and no everyday-life analogies. Use for /eli8 <topic>, or "explain X to an engineer", "engineer-level intro to X".
 argument-hint: "<topic>"
 ---
 
@@ -35,9 +35,18 @@ Before you write, make sure you fully understand the topic:
 - Make it read smoothly from top to bottom. Open each part with a short sentence on what it covers and how it follows from the part before. Explain each diagram, table, and example in plain words, so the reader never has to guess why it is there.
 - Use diagrams, tables, and charts where they help the reader understand the explanation more easily. In HTML, slides, or any other visual output, draw a diagram as a real graphic (inline SVG with boxes, arrows, and labels). Use a text diagram only in a terminal answer. Pick the sections and their order to fit the topic.
 
+## Step 3: Teach it like a course
+
+Every output is a short training course for a junior engineer, not a command playbook. A playbook gives steps to copy and paste. A course teaches how the system works and why each step is there, so the learner can do the task again, and change it, without the guide. This applies to every output type: tutorial documents, slide decks, and the rest.
+
+- **Idea before command.** Open each part with the idea it teaches and why it is needed. Show commands only after that.
+- **Explain each step.** For each step, say what it does, why it is needed, and what the learner should see after it runs: the expected output, or how to check that it worked.
+- **Keep the commands, but make them simpler.** Use the real commands, trimmed to what the lesson needs: split a long one-liner into steps, and leave out flags and pipes that only change how the output looks. Explain any part that is not obvious. Never change what a command does, or a name or value that a later step depends on, to make it shorter.
+- **Recap and next.** End with a short summary of what was learned and what to learn next.
+
 ## Output type and skill
 
-By default, write a step-by-step tutorial document: an HTML page that reads from top to bottom like a guided lesson. Build it with the nice-document skill, then give the user the link.
+By default, write a step-by-step tutorial document: an HTML page that reads from top to bottom like a training course. Build it with the nice-document skill, then give the user the link.
 
 Pick the output type and the skill that builds it:
 
@@ -48,4 +57,4 @@ Pick the output type and the skill that builds it:
 | Another type of document (for example a cheatsheet) | That type | The skill that fits that type, if there is one |
 | A named skill | What that skill makes | The named skill |
 
-A named type or skill always wins over the defaults. For any output, keep the same teaching content and all the rules above. For a presentation, put one idea on each slide.
+A named type or skill always wins over the defaults. For any output, keep the same teaching content and all the rules above. For a presentation, put one idea on each slide, and end with a recap slide.
