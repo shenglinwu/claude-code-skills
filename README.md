@@ -8,12 +8,13 @@ A **skill** is a folder of instructions that Claude Code loads when the task mat
 
 | Folder | Name | What it does |
 | --- | --- | --- |
+| `skills/avoid-ui-smells/` | avoid-ui-smells | Rules that keep any HTML Claude makes plain and purposeful: no decoration that does not show state or order, no hype words, no emoji headings, no fake status badges, no purple glow or cream-and-serif look. Ends with a checklist Claude runs before it calls a page done. Your global `CLAUDE.md` tells Claude to load it for every HTML task. |
 | `skills/arch-flow-explainer/` | arch-flow-explainer | Draws system architecture and call flows as a single self-contained HTML file with an inline SVG picture. |
 | `skills/cortex-palette/` | cortex-palette The older brand colors (Cortex Blue plus named accents). Used only when you ask for Cortex colors by name. `nice-palette` is the default. |
 | `skills/daily-briefing/` | daily-briefing | Reads a list of news feeds, picks 40 tech items from the past 24 hours, summarizes and translates them, and builds one HTML page with the source links. It can also publish that page to Vercel. |
 | `skills/eli8/` | eli8 | Explains a technical topic to an engineer who is new to it, in plain words but with the real technical terms. It teaches like a short training course: the idea before each command, what each step does and why, what you should see, and a recap at the end. Writes a tutorial document with `nice-document` by default, or a slide deck with `nice-presentation` when you ask for a presentation. A different document type or skill you name wins. |
 | `skills/nice-document/` | nice-document | Builds polished A4 documents (white papers, reports, briefs) as one HTML file. On screen it is one long web page with a linked contents list and a contents sidebar that stays in view. A PDF with A4 pages is optional and made only when asked. Uses the nice-palette base color plus orange, grape and mint only, with red kept for problem tags. Ships with a 9-page sample and a small color script. |
-| `skills/nice-palette/` | nice-palette | The default colors for any HTML Claude builds. The default palette is `galaxy`: a slate base color (`#324856`) with ochre, terracotta and sage side colors. You can pick another named palette: `blue-green` (the old default, with mint, orange, cinnabar, gold, grape, amber-brown and gray), `steel-blue`, or `natural` (gray-blue base with copper, mauve, taupe). |
+| `skills/nice-palette/` | nice-palette | The default colors for any HTML Claude builds. The default palette is `galaxy`: a slate base color (`#324856`) with ochre, plum and green side colors. You can pick another named palette: `blue-green` (the old default, with mint, orange, cinnabar, gold, grape, amber-brown and gray), `steel-blue`, or `natural` (gray-blue base with amber, mauve, green). |
 | `skills/nice-presentation/` | nice-presentation | Builds colorful 16:9 HTML slide decks in the nice-palette colors. Takes an optional base color or palette name (such as `galaxy` or `natural`), and ships with three sample decks and a small color script. |
 | `skills/prompt-clarity/` | prompt-clarity (`pc`) | Rewrites only the unclear wording of your prompt, then asks whether to run it. |
 | `skills/prompt-optimization/` | prompt-optimization (`po`) | Does a fuller prompt rewrite (success criteria, structure, scope), then asks whether to run it. |
@@ -59,6 +60,7 @@ Claude Code reads skills and output styles from your home configuration folder, 
 ```bash
 # skills: one folder per skill
 ln -s "$PWD/skills/arch-flow-explainer"  ~/.claude/skills/arch-flow-explainer
+ln -s "$PWD/skills/avoid-ui-smells"      ~/.claude/skills/avoid-ui-smells
 ln -s "$PWD/skills/cortex-palette"       ~/.claude/skills/cortex-palette
 ln -s "$PWD/skills/daily-briefing"       ~/.claude/skills/daily-briefing
 ln -s "$PWD/skills/eli8"                 ~/.claude/skills/eli8
@@ -117,6 +119,8 @@ claude-code-skills/
 │           ├── eli5-reminder.txt   ← checklist sent while eli5 is active
 │           └── style-reminder.sh   ← hook script shared by both styles
 └── skills/
+    ├── avoid-ui-smells/
+    │   └── SKILL.md
     ├── arch-flow-explainer/
     │   ├── README.md
     │   ├── SKILL.md

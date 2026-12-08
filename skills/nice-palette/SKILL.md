@@ -1,6 +1,6 @@
 ---
 name: "nice-palette"
-description: "Default colour theme for any HTML Claude builds (pages, presentations, dashboards, reports, charts, SVG): galaxy palette, slate base #324856 plus ochre #D18237, terracotta #D66C44 and sage #4A746A side colours. Named palettes to pick from: galaxy (default), blue-green, steel-blue, natural. Use unless the user names other colours."
+description: "Default colour theme for any HTML Claude builds (pages, presentations, dashboards, reports, charts, SVG): galaxy palette, slate base #324856 plus ochre #D18237, plum #8A5A8C and green #2E8B6E side colours. Named palettes to pick from: galaxy (default), blue-green, steel-blue, natural. Use unless the user names other colours."
 ---
 
 # Nice Palette
@@ -18,16 +18,16 @@ Four named palettes. Use **galaxy** unless the user names another one ("use the 
 
 | Palette | Base | Side colours | Where the details are |
 |---|---|---|---|
-| `galaxy` (default) | `#324856` | ochre `#D18237`, terracotta `#D66C44`, sage `#4A746A` | The palette (below) |
+| `galaxy` (default) | `#324856` | ochre `#D18237`, plum `#8A5A8C`, green `#2E8B6E` | The palette (below) |
 | `blue-green` | `#0D98BA` | mint, dark orange, cinnabar, gold, grape, amber brown, gray | Blue-green |
 | `steel-blue` | `#4682B4` | same as blue-green | Run the script with `steel-blue`; side colours stay the same as blue-green |
-| `natural` | `#6C838B` | copper `#BB7748`, mauve `#9E6D70`, taupe `#7F726A` | Natural |
+| `natural` | `#6C838B` | amber `#C7901E`, mauve `#9E6D70`, green `#3D8B5A` | Natural |
 
 Each palette brings its **own** side colours; never mix side colours from two palettes. Say which palette you used when you hand over the output.
 
 ## The palette
 
-**Galaxy**, a dark slate-blue base with warm accents. **Base colour: Slate `#324856`.** It carries the structure: headings' accent words, links, buttons, navigation, active states, focus rings, the primary chart series.
+**Galaxy**, a dark slate-blue base with ochre, plum and green accents. **Base colour: Slate `#324856`.** It carries the structure: headings' accent words, links, buttons, navigation, active states, focus rings, the primary chart series.
 
 | Token | Hex | RGB | Use |
 |---|---|---|---|
@@ -42,24 +42,24 @@ Each palette brings its **own** side colours; never mix side colours from two pa
 | `--text-2` | `#3A5464` | | Secondary text |
 | `--text-3` | `#6C8493` | | Captions, meta |
 
-**Side colours** decorate repeated or categorical items: cards, stats, chart series, tags, timeline steps, avatars, status. Each has an **-ink** shade. Use the exact colour for fills, bars and borders, and the -ink shade for any **text or thin glyph** in that colour, so ochre and terracotta stay readable.
+**Side colours** decorate repeated or categorical items: cards, stats, chart series, tags, timeline steps, avatars, status. Each has an **-ink** shade. Use the exact colour for fills, bars and borders, and the -ink shade for any **text or thin glyph** in that colour, so ochre and green stay readable.
 
 | Name | Fill | RGB | -ink (text) |
 |---|---|---|---|
 | Ochre | `#D18237` | 209,130,55 | `#925B26` |
-| Terracotta | `#D66C44` | 214,108,68 | `#9D4F32` |
-| Sage | `#4A746A` | 74,116,106 | `#466E65` |
+| Plum | `#8A5A8C` | 138,90,140 | `#74497A` |
+| Green | `#2E8B6E` | 46,139,110 | `#226B55` |
 | Metallic Gray | `#999B9B` | 153,155,155 | `#656666` |
 | Cinnabar (error status only) | `#E34234` | 227,66,52 | `#BD372B` |
 
 ## Rules
 
 1. **Base colour first.** Most of the page is neutral (backgrounds, ink, greys) plus slate. Side colours are decoration, not structure: never use them for headlines, body text, links or primary buttons.
-2. **Cycle order** for repeated items and chart series: slate → ochre → terracotta → sage, then repeat. Metallic gray is for "other", neutral, disabled or baseline items. With more than four categories, group the tail into gray "Other".
-3. **Status meanings are fixed:** sage = success/done/positive, ochre = warning/in progress, cinnabar = error/failed/negative, gray = inactive/queued, slate = info/active. Cinnabar appears only on error marks, never as decoration. Terracotta and cinnabar look alike, so don't put terracotta next to error marks.
-4. **Text contrast:** text in any side colour uses its -ink shade. On dark (`--ink`) backgrounds use the fill colours or `--accent-light`, never the -ink shades. Sage is dim on dark backgrounds, so use it there only for large fills.
+2. **Cycle order** for repeated items and chart series: slate → ochre → plum → green, then repeat. Metallic gray is for "other", neutral, disabled or baseline items. With more than four categories, group the tail into gray "Other".
+3. **Status meanings are fixed:** green = success/done/positive, ochre = warning/in progress, cinnabar = error/failed/negative, gray = inactive/queued, slate = info/active. Cinnabar appears only on error marks, never as decoration.
+4. **Text contrast:** text in any side colour uses its -ink shade. On dark (`--ink`) backgrounds use the fill colours or `--accent-light`, never the -ink shades. Plum is dim on dark backgrounds (3.3:1 on `--ink`), so use it there only for large fills.
 5. **Tints:** for soft backgrounds of chips, icons and badges use the colour at 10–14% alpha with a 25–35% alpha border, as in `rgba(209,130,55,0.10)`.
-6. **Fonts are not part of this skill.** Keep whatever typography the output calls for. If nothing else decides it, DM Sans for text with Playfair Display italic for accent words pairs well with this palette.
+6. **Fonts are not part of this skill.** Keep whatever typography the output calls for. If nothing else decides it, use DM Sans alone, with weight and size for contrast.
 
 ## Drop-in CSS
 
@@ -74,21 +74,21 @@ Paste into the `<style>` of any HTML file, then use the variables. The `.tone-*`
   --ink: #131B20; --ink-rgb: 19,27,32; --text-1: #131B20; --text-2: #3A5464; --text-3: #6C8493;
   --border: rgba(19,27,32,0.08);
   /* Side colours: fill / rgb / -ink (text) */
-  --c-ochre: #D18237;      --c-ochre-rgb: 209,130,55;      --c-ochre-ink: #925B26;
-  --c-terracotta: #D66C44; --c-terracotta-rgb: 214,108,68; --c-terracotta-ink: #9D4F32;
-  --c-sage: #4A746A;       --c-sage-rgb: 74,116,106;       --c-sage-ink: #466E65;
-  --c-gray: #999B9B;       --c-gray-rgb: 153,155,155;      --c-gray-ink: #656666;
-  --c-cinnabar: #E34234;   --c-cinnabar-rgb: 227,66,52;    --c-cinnabar-ink: #BD372B;   /* error status only */
+  --c-ochre: #D18237;    --c-ochre-rgb: 209,130,55;   --c-ochre-ink: #925B26;
+  --c-plum: #8A5A8C;     --c-plum-rgb: 138,90,140;    --c-plum-ink: #74497A;
+  --c-green: #2E8B6E;    --c-green-rgb: 46,139,110;   --c-green-ink: #226B55;
+  --c-gray: #999B9B;     --c-gray-rgb: 153,155,155;   --c-gray-ink: #656666;
+  --c-cinnabar: #E34234; --c-cinnabar-rgb: 227,66,52; --c-cinnabar-ink: #BD372B;   /* error status only */
 }
-.tone-base       { --tone: var(--accent-mid);   --tone-rgb: var(--mid-rgb);          --tone-ink: var(--accent); }
-.tone-ochre      { --tone: var(--c-ochre);      --tone-rgb: var(--c-ochre-rgb);      --tone-ink: var(--c-ochre-ink); }
-.tone-terracotta { --tone: var(--c-terracotta); --tone-rgb: var(--c-terracotta-rgb); --tone-ink: var(--c-terracotta-ink); }
-.tone-sage       { --tone: var(--c-sage);       --tone-rgb: var(--c-sage-rgb);       --tone-ink: var(--c-sage-ink); }
-.tone-gray       { --tone: var(--c-gray);       --tone-rgb: var(--c-gray-rgb);       --tone-ink: var(--c-gray-ink); }
-.tone-cycle > :nth-child(4n+1) { --tone: var(--accent-mid);   --tone-rgb: var(--mid-rgb);          --tone-ink: var(--accent); }
-.tone-cycle > :nth-child(4n+2) { --tone: var(--c-ochre);      --tone-rgb: var(--c-ochre-rgb);      --tone-ink: var(--c-ochre-ink); }
-.tone-cycle > :nth-child(4n+3) { --tone: var(--c-terracotta); --tone-rgb: var(--c-terracotta-rgb); --tone-ink: var(--c-terracotta-ink); }
-.tone-cycle > :nth-child(4n+4) { --tone: var(--c-sage);       --tone-rgb: var(--c-sage-rgb);       --tone-ink: var(--c-sage-ink); }
+.tone-base  { --tone: var(--accent-mid); --tone-rgb: var(--mid-rgb);     --tone-ink: var(--accent); }
+.tone-ochre { --tone: var(--c-ochre);     --tone-rgb: var(--c-ochre-rgb); --tone-ink: var(--c-ochre-ink); }
+.tone-plum  { --tone: var(--c-plum);      --tone-rgb: var(--c-plum-rgb);  --tone-ink: var(--c-plum-ink); }
+.tone-green { --tone: var(--c-green);     --tone-rgb: var(--c-green-rgb); --tone-ink: var(--c-green-ink); }
+.tone-gray  { --tone: var(--c-gray);      --tone-rgb: var(--c-gray-rgb);  --tone-ink: var(--c-gray-ink); }
+.tone-cycle > :nth-child(4n+1) { --tone: var(--accent-mid); --tone-rgb: var(--mid-rgb);     --tone-ink: var(--accent); }
+.tone-cycle > :nth-child(4n+2) { --tone: var(--c-ochre);    --tone-rgb: var(--c-ochre-rgb); --tone-ink: var(--c-ochre-ink); }
+.tone-cycle > :nth-child(4n+3) { --tone: var(--c-plum);     --tone-rgb: var(--c-plum-rgb);  --tone-ink: var(--c-plum-ink); }
+.tone-cycle > :nth-child(4n+4) { --tone: var(--c-green);    --tone-rgb: var(--c-green-rgb); --tone-ink: var(--c-green-ink); }
 /* example component use: */
 /* .badge { background: rgba(var(--tone-rgb),0.10); border: 1.5px solid rgba(var(--tone-rgb),0.30); color: var(--tone-ink); } */
 ```
@@ -98,14 +98,14 @@ Paste into the `<style>` of any HTML file, then use the variables. The `.tone-*`
 Series colours in cycle order, for any charting library:
 
 ```js
-const NICE_SERIES = ['#324856', '#D18237', '#D66C44', '#4A746A'];
+const NICE_SERIES = ['#324856', '#D18237', '#8A5A8C', '#2E8B6E'];
 const NICE_OTHER  = '#999B9B';   // "Other", baseline, comparison series
-const NICE_STATUS = { success: '#4A746A', warning: '#D18237', error: '#E34234', info: '#324856', neutral: '#999B9B' };
+const NICE_STATUS = { success: '#2E8B6E', warning: '#D18237', error: '#E34234', info: '#324856', neutral: '#999B9B' };
 const NICE_TEXT   = { title: '#131B20', label: '#3A5464', axis: '#6C8493', grid: 'rgba(19,27,32,0.08)' };
 ```
 
 - For a single series, use slate alone. Don't rainbow one series's bars.
-- Sequential scales (heatmaps, choropleths) run from `--bg` `#E6E9EB` to slate `#324856` to `--ink` `#131B20`. Diverging scales run terracotta → `#F3F4F5` → slate.
+- Sequential scales (heatmaps, choropleths) run from `--bg` `#E6E9EB` to slate `#324856` to `--ink` `#131B20`. Diverging scales run ochre → `#F3F4F5` → slate.
 - If a dataviz skill is also in use, follow its method (form, marks, interaction) but use these colours instead of its placeholder palette.
 
 ## Dark surfaces
@@ -151,7 +151,7 @@ The earlier default: a bright blue-green base with seven side colours. Use it wh
 4. **Status meanings are fixed:** mint = success/done/positive, dark orange = warning/in progress, cinnabar = error/failed/negative, gray = inactive/queued, blue-green = info/active. Don't reuse cinnabar or mint for unrelated decoration on the same view where they carry status.
 5. **Text contrast:** text in any side colour uses its -ink shade. On dark (`--ink`) backgrounds use the fill colours or `--accent-light`, never the -ink shades.
 6. **Tints:** for soft backgrounds of chips, icons and badges use the colour at 10–14% alpha with a 25–35% alpha border, as in `rgba(0,171,120,0.10)`.
-7. **Fonts are not part of this skill.** Keep whatever typography the output calls for. If nothing else decides it, DM Sans for text with Playfair Display italic for accent words pairs well with this palette.
+7. **Fonts are not part of this skill.** Keep whatever typography the output calls for. If nothing else decides it, use DM Sans alone, with weight and size for contrast.
 
 ### Drop-in CSS (blue-green)
 
@@ -226,13 +226,13 @@ A soft gray-blue base with earthy accents. Rules, Charts and Dark surfaces work 
 
 | Name | Fill | RGB | -ink (text) |
 |---|---|---|---|
-| Copper | `#BB7748` | 187,119,72 | `#915C38` |
+| Amber | `#C7901E` | 199,144,30 | `#8A6010` |
 | Mauve | `#9E6D70` | 158,109,112 | `#875D60` |
-| Taupe | `#7F726A` | 127,114,106 | `#736760` |
+| Green | `#3D8B5A` | 61,139,90 | `#2F6E47` |
 
-- **Cycle order:** gray-blue → copper → mauve → taupe. Metallic gray `#999B9B` is "other".
-- **Status meanings:** success mint `#00AB78` (status only, as natural has no green), warning copper, error cinnabar `#E34234` (status only), info base, inactive metallic gray. Taupe is close to metallic gray, so give "other" items a lighter gray tint or leave taupe out of that view.
-- **Charts:** `['#6C838B', '#BB7748', '#9E6D70', '#7F726A']`. Sequential scales run from `#EDF0F1` to the base to `#56696F`.
+- **Cycle order:** gray-blue → amber → mauve → green. Metallic gray `#999B9B` is "other".
+- **Status meanings:** success green, warning amber, error cinnabar `#E34234` (status only), info base, inactive metallic gray.
+- **Charts:** `['#6C838B', '#C7901E', '#9E6D70', '#3D8B5A']`. Sequential scales run from `#EDF0F1` to the base to `#56696F`.
 - **Drop-in CSS:** run the script below with `natural`. It prints the `:root` tokens, the `.tone-*` classes and a four-step `.tone-cycle`. Paste them in place of the galaxy lines, and keep `--c-gray`, `--c-cinnabar` and `.tone-gray`.
 
 ## Other base colours and the palette script
@@ -242,10 +242,10 @@ The script prints the tokens for any palette name or hex. For a name in `PALETTE
 ```python
 import colorsys, sys
 PRESETS = {'steel-blue': '#4682B4', 'blue-green': '#0D98BA', 'teal': '#2A9D8F', 'plum': '#9A4A9A', 'amber': '#C27530'}
-# Full palettes: a base colour plus their own side colours, in cycle order.
+# Full palettes: a base colour plus their own side colours (name, fill, -ink), in cycle order.
 PALETTES = {
-    'galaxy':  ('#324856', [('ochre', '#D18237'), ('terracotta', '#D66C44'), ('sage', '#4A746A')]),
-    'natural': ('#6C838B', [('copper', '#BB7748'), ('mauve', '#9E6D70'), ('taupe', '#7F726A')]),
+    'galaxy':  ('#324856', [('ochre', '#D18237', '#925B26'), ('plum', '#8A5A8C', '#74497A'), ('green', '#2E8B6E', '#226B55')]),
+    'natural': ('#6C838B', [('amber', '#C7901E', '#8A6010'), ('mauve', '#9E6D70', '#875D60'), ('green', '#3D8B5A', '#2F6E47')]),
 }
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def hx(c): return '#%02X%02X%02X' % tuple(round(max(0, min(255, v))) for v in c)
@@ -258,9 +258,9 @@ def contrast(a, b): la, lb = sorted((lum(a), lum(b)), reverse=True); return (la 
 def base_hex(name): n = name.lower(); return PALETTES[n][0] if n in PALETTES else PRESETS.get(n, name)
 def sides(name, bg):
     out = []
-    for n, h in PALETTES.get(name.lower(), (None, []))[1]:
-        ink = rgb(h)
-        while contrast(ink, bg) < 4.5: ink = tuple(v * 0.95 for v in ink)  # readable text on bg
+    for n, h, i in PALETTES.get(name.lower(), (None, []))[1]:
+        ink = rgb(i)
+        while contrast(ink, bg) < 4.5: ink = tuple(v * 0.95 for v in ink)  # safety net: readable text on bg
         out.append((n, h, ','.join(map(str, rgb(h))), hx(ink)))
     return out
 def palette(base):

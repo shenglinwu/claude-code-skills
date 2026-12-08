@@ -1,20 +1,20 @@
 ---
 name: "nice-presentation"
-description: "Create calm, editorial HTML slide decks: galaxy palette by default (slate base with ochre, terracotta and sage side colours), Playfair Display titles and big numbers, DM Sans body, soft tinted tiles, 16:9 stage. Optional argument: base colour hex or palette name (galaxy, blue-green, steel-blue, natural, ...)."
+description: "Create calm, editorial HTML slide decks: galaxy palette by default (slate base with ochre, plum and green side colours), DM Sans throughout with bold titles and big tabular numbers, DM Mono for code, soft tinted tiles, 16:9 stage. Optional argument: base colour hex or palette name (galaxy, blue-green, steel-blue, natural, ...)."
 ---
 
 # Nice Presentation
 
-Generates single-file, zero-dependency HTML presentations that all share one design system: paper tinted with the base colour (galaxy paper `#F5F7F8`, slate base `#324856` by default), **Playfair Display 700** for slide titles and big numbers, **DM Sans** for body text, DM Mono only for code, a base-colour field on the title and section slides, a faint noise texture, and slow "silk" easing (`cubic-bezier(0.16,1,0.3,1)`).
+Generates single-file, zero-dependency HTML presentations that all share one design system: paper tinted with the base colour (galaxy paper `#F5F7F8`, slate base `#324856` by default), **DM Sans** throughout (700 for slide titles, 800 for big numbers, 400 to 500 for body text), DM Mono only for code, a base-colour field on the title and section slides, a faint noise texture, and slow "silk" easing (`cubic-bezier(0.16,1,0.3,1)`).
 
 The look is a quiet **tile-and-table** build, translated from the approved document style to 16:9:
 
 - **Blocks** (cards, panels, stat tiles, notes, callouts, quote boxes, info boxes) are plain soft tinted tiles with round corners (8px at the stage size) and no borders. There is never a thick or coloured line on the top, left or any other edge, no short coloured bar above a title and no left-border callout. A block's tone shows only as a light tint of its colour (8 to 14% over the paper, `--tint` and `--tint-strong`) and the block title in the tone's `-ink` colour. Icon circles may stay beside text, but never as decoration-only tiles above every heading.
 - **Tables** have a thin 1px frame in the `--rule` colour with round corners, a light-grey header row (base colour at 7%) with secondary-ink header text (weight 600, sentence case, one step smaller than body), thin 1px row lines, no dark header, no thick rule under the header and no zebra stripes. A highlighted row (`tr.hl`) is a light tint of the orange slot.
 - **Labels** (captions, table heads, tags, kickers) are sentence case, untracked and one step smaller than body; there are no spaced capitals anywhere. There is no eyebrow or kicker line above a heading: fold its words into the heading or put them in a line below it. No middle-dot-joined meta strings with two or more dots. A heading is one style: never one italic word inside a roman heading.
-- **Type**: Playfair Display 700 for titles and big numbers (lining, tabular numerals), DM Sans for body, DM Mono only for code. Section and agenda numbers are large Playfair numerals in the accent-ink colour (galaxy ochre ink `#925B26`), hanging to the left of the title under a thin 1px rule.
-- **Title slide**: the whole slide is the base-colour field (`slide dark title-slide`), so the deck opens and closes on the same dark colour. Left about 6/12: Playfair title, one subtitle sentence, a small muted meta line (no dots). Right: the deck's one strongest real visual as soft tiles with a soft shadow (layered tiles allowed). Never draw browser or OS window chrome (three dots, a title bar) around a visual.
-- **Section dividers**: the whole slide is the base colour; the Playfair title sits on the left (about 7/12); on the right one short line in light text and a small muted range line such as "Slides 5 to 11"; title and short line share a baseline.
+- **Type**: DM Sans for everything: 700 for titles, 800 for big numbers (slightly tighter letter-spacing at large sizes, lining and tabular numerals), 400 to 500 for body text; DM Mono only for code. No serif face anywhere. Section and agenda numbers are large DM Sans 800 numerals in the accent-ink colour (galaxy ochre ink `#925B26`), hanging to the left of the title under a thin 1px rule.
+- **Title slide**: the whole slide is the base-colour field (`slide dark title-slide`), so the deck opens and closes on the same dark colour. Left about 6/12: title, one subtitle sentence, a small muted meta line (no dots). Right: the deck's one strongest real visual as soft tiles with a soft shadow (layered tiles allowed). Never draw browser or OS window chrome (three dots, a title bar) around a visual.
+- **Section dividers**: the whole slide is the base colour; the title sits on the left (about 7/12); on the right one short line in light text and a small muted range line such as "Slides 5 to 11"; title and short line share a baseline.
 - **Colour**: paper is a tinted off-white (`--paper`), never pure white or black outside the `:root` token block; every colour and font family goes through a `:root` token. The accent hue (orange slot) is used sparingly. Every repeated item still takes its own side colour as a tint, so slides stay colourful without edges or bars.
 - **Scale**: the whole design is drawn at 85% of the earlier size (`--zoom` 1.0625, `--zoom-tall` 0.918, padding tokens 109/128/102px). If a slide looks empty, enlarge the visual (chart, tiles, window) rather than the text.
 - **Craft**: every interactive control has a `:focus-visible` style; never `transition: all`; animate only `transform` and `opacity` (colour fades are fine); every animation has a `prefers-reduced-motion` fallback.
@@ -28,7 +28,7 @@ There is **no style-discovery phase**. The look is fixed; your job is content, s
 3. **Copy the Base CSS and Controller JS below verbatim.** Only edit the `:root` tokens and add small slide-specific rules in a clearly marked `/* === DECK-SPECIFIC === */` block at the end of the `<style>`.
 4. **Slide switching** uses `.active`/`.visible` (visibility + opacity). Never `display:none`.
 5. **No overflow, no overlap, no scrolling.** Content must sit between y≈130 (below the deck nav) and y≈975 (above the progress dots). If it doesn't fit, split the slide.
-6. **Chinese text uses a sans font only.** Set `<html lang>` to the deck language (`zh-Hant` for Traditional Chinese). The shell loads Noto Sans TC and `--font-cjk` puts it behind every font stack, so CJK glyphs are always sans. Never add a serif CJK font (Noto Serif TC, PMingLiU, Ming/Song styles). In CJK decks titles use the sans CJK font instead of Playfair, and hero titles (cover, section divider, thank-you) render at 0.74× size because full-width glyphs look bigger.
+6. **Chinese text uses a sans font only.** Set `<html lang>` to the deck language (`zh-Hant` for Traditional Chinese). The shell loads Noto Sans TC and `--font-cjk` puts it behind every font stack, so CJK glyphs are always sans. Never add a serif CJK font (Noto Serif TC, PMingLiU, Ming/Song styles). In CJK decks titles use the sans CJK font through the same stack, and hero titles (cover, section divider, thank-you) render at 0.74× size because full-width glyphs look bigger.
 7. Never put workflow text on slides ("template", "layout", "option A" as a design label, file names).
 
 ## Workflow
@@ -60,7 +60,7 @@ Assemble: `Document shell (head)` → Base CSS → (deck-specific CSS) → `Docu
 
 Writing rules for this style:
 - Headlines are one style: no `<em>` phrase, no italic word, no colour change inside a heading. Say the point in plain words (a sentence or fragment, sentence case).
-- A heading may be followed by a `.label` or `.kicker` line below it (1–3 words, sentence case, untracked, for example the topic or chapter name); never put one above the heading. Fold a would-be eyebrow into the heading itself. Do not join meta strings with middle dots (write "Platform engineering, Q4 all-hands, November 2026" or use two lines). Agenda lists use `.checklist.two-col.agenda` so the numbers become large Playfair numerals; a section slide gets one `.section-num`.
+- A heading may be followed by a `.label` or `.kicker` line below it (1–3 words, sentence case, untracked, for example the topic or chapter name); never put one above the heading. Fold a would-be eyebrow into the heading itself. Do not join meta strings with middle dots (write "Platform engineering, Q4 all-hands, November 2026" or use two lines). Agenda lists use `.checklist.two-col.agenda` so the numbers become large DM Sans numerals; a section slide gets one `.section-num`.
 - `data-section` on each `<section>` fills the pill in the top-right nav. Use short chapter names; reuse the same name for slides in one chapter.
 - Add `reveal` + stagger classes `d1`…`d6` to elements in reading order. Containers like `.stats`, `.panel`, `.window` get one reveal, not every child.
 - Numbers that should count up: `<span data-count="34">34</span>` (keep the real value as text so print/PDF is correct). Bars/progress fills: `style="--h:75%"` / `style="--w:72%"`.
@@ -113,7 +113,7 @@ The colours come from the **nice-palette** skill, the user's default theme. The 
 
 Two layers of colour:
 - **Base colour** (galaxy slate `#324856` by default) is the structure: the `--field` surfaces (title-slide field, section and dark slides, featured card, CTA box), buttons, navigation and links. Never put side colours on these.
-- **Side colours** decorate repeated items. A deck uses **at most four colours in total: the base colour plus three side colours**, held in three slots named orange, grape and mint. In the default galaxy palette the slots hold Ochre `#D18237` (orange slot), Terracotta `#D66C44` (grape slot) and Sage `#4A746A` (mint slot); in blue-green they hold Dark Orange `#FF8C00`, Grape `#6F2DA8` and Mint `#00AB78`. nice-palette also defines gold and amber brown; this skill does not use them. Cinnabar `#E34234` is the one exception: it marks failed, negative or high-risk status only (`.pill.red`, `.bad`) and never decorates items. Neutrals (white, `--ink`, the text grays and Metallic Gray `#999B9B` for inactive items) do not count as colours. Each side colour has a `-ink` shade that is readable as text on the light backgrounds. Components use the exact colour for fills and the `-ink` shade for text.
+- **Side colours** decorate repeated items. A deck uses **at most four colours in total: the base colour plus three side colours**, held in three slots named orange, grape and mint. In the default galaxy palette the slots hold Ochre `#D18237` (orange slot), Plum `#8A5A8C` (grape slot) and Green `#2E8B6E` (mint slot); in blue-green they hold Dark Orange `#FF8C00`, Grape `#6F2DA8` and Mint `#00AB78`. nice-palette also defines gold and amber brown; this skill does not use them. Cinnabar `#E34234` is the one exception: it marks failed, negative or high-risk status only (`.pill.red`, `.bad`) and never decorates items. Neutrals (white, `--ink`, the text grays and Metallic Gray `#999B9B` for inactive items) do not count as colours. Each side colour has a `-ink` shade that is readable as text on the light backgrounds. Components use the exact colour for fills and the `-ink` shade for text.
 
 How items get a colour:
 - **Automatic.** Children of `.stats`, `.grid-2/3/4`, `.wave`, `.quotes`, `.checklist`, `.tags`, `.mini-stats`, `.fv-row`, `.ticker-track`, `.points`, `.hbars`, `.meters`, `.process`, `.tree-kids` and table rows (`.data > tbody`) cycle base → orange → grape → mint, then repeat. This colours stat blocks, card columns and icon circles, check circles, point and timeline circles, bars, meters, process rings, tree nodes, table row dots, quote marks and avatars, highlighted tags, mini-stat tints and progress fills. Every item shows its colour as a light tint of its tile and in its `-ink` title colour, never as an edge or bar. Donut segments and line series take an explicit `.tone-*` each, matching their callout or legend key.
@@ -134,11 +134,11 @@ The script always prints the three side-colour lines too (`--c-orange`, `--c-gra
 | Slot (class) | Meaning | Galaxy | Natural |
 |---|---|---|---|
 | base | structure, info | slate `#324856` | gray-blue `#6C838B` |
-| orange | warning, in progress | ochre `#D18237` | copper `#BB7748` |
-| grape | decoration only | terracotta `#D66C44` | mauve `#9E6D70` |
-| mint | success, done | sage `#4A746A` | taupe `#7F726A` |
+| orange | warning, in progress | ochre `#D18237` | amber `#C7901E` |
+| grape | decoration only | plum `#8A5A8C` | mauve `#9E6D70` |
+| mint | success, done | green `#2E8B6E` | green `#3D8B5A` |
 
-Cinnabar red stays for failed status only. In galaxy, terracotta and red look alike, so avoid terracotta next to failed marks. In natural, taupe is close to metallic gray, so check that done and inactive marks still read as different.
+Cinnabar red stays for failed status only.
 
 The base colour becomes `--accent-mid`. Everything else is derived from it: a darker `--accent` checked for at least 4.5:1 contrast on the background (used for text and buttons), a lighter `--accent-light`, tinted backgrounds, the `--paper` off-white, the near-white tile surface `--surface-2`, the 1px `--rule` colour, the `--field` base-colour surface (the base darkened until paper text reads on it at 4.5:1), a near-black ink in the same hue, muted text colours, the letterbox colour and the phone frame (galaxy keeps the hand-set `--paper` `#F5F7F8` and `--rule` `#DCE1E4`). Never hand-pick these values. Run this script and paste its output over the same-named lines in `:root`:
 
@@ -147,11 +147,12 @@ import colorsys, sys
 PRESETS = {'steel-blue': '#4682B4', 'blue-green': '#0D98BA', 'teal': '#2A9D8F', 'plum': '#9A4A9A', 'amber': '#C27530'}
 # Full nice-palette palettes: a base colour plus three side colours that fill the
 # orange / grape / mint slots. Orange stays "warning" and mint stays "success".
+# A slot is a fill hex or a (fill, ink) pair; without an ink it is derived from the fill.
 # Any other name or hex gets the blue-green side colours (BASE_SIDES).
 BASE_SIDES = {'orange': ('#FF8C00', '#9B5500'), 'grape': ('#6F2DA8', '#6F2DA8'), 'mint': ('#00AB78', '#007653')}
 PALETTES = {
-    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': '#D66C44', 'mint': '#4A746A'}),
-    'natural': ('#6C838B', {'orange': '#BB7748', 'grape': '#9E6D70', 'mint': '#7F726A'}),
+    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': ('#8A5A8C', '#74497A'), 'mint': ('#2E8B6E', '#226B55')}),
+    'natural': ('#6C838B', {'orange': ('#C7901E', '#8A6010'), 'grape': '#9E6D70', 'mint': ('#3D8B5A', '#2F6E47')}),
 }
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def hx(c): return '#%02X%02X%02X' % tuple(round(max(0, min(255, v))) for v in c)
@@ -168,9 +169,10 @@ def slots(name, bg):
         for slot, (h, ink) in BASE_SIDES.items():
             out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {ink};')
         return out
-    for slot, h in PALETTES[name.lower()][1].items():
-        ink = rgb(h)
-        while contrast(ink, bg) < 4.5: ink = tuple(v * 0.95 for v in ink)  # readable text on bg
+    for slot, v in PALETTES[name.lower()][1].items():
+        h, fixed = v if isinstance(v, tuple) else (v, None)   # (fill, hand-set ink) or fill only
+        ink = rgb(fixed or h)
+        while contrast(ink, bg) < 4.5: ink = tuple(c * 0.95 for c in ink)  # readable text on bg
         out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {hx(ink)};')
     return out
 # Hand-set values for named palettes whose nice-palette design fixes them exactly
@@ -229,11 +231,11 @@ A brand colour is just a palette argument: pass its hex to the generator.
 ## Layout catalog
 Class reference (all defined in the Base CSS):
 - **Structure**: `.slide` (`.alt` slightly deeper paper with the faint pattern mirrored, `.dark` base-colour field bg with no pattern, `.center` centred; on dark slides the badge, `.window`, mini-stats and `.float` turn to soft translucent tiles), `.slide.dark.title-slide` (the whole slide dark; children `.ts-field` = right-hand area holding a `.visual`, and `.ts-left` = title, `.lead`, `.ts-meta`), `.slide.dark.section` (child `.section-grid` > `.section-num`, `.title.hero`, `.section-line`, `.section-range`), `.head` (+`.center`) wrapper for title/label/lead, `.split` 2-col (`.wide-left`, `.reverse`), `.grid-2/3/4`, `.row`, decorative `.orb .orb-a|b|c|d` (first children of the slide), tones `.tone-*` and `.mono` (see Colour system).
-- **Type**: `.label` and `.kicker` (a sentence-case line below the title, never above), `.title` (`.hero` bigger; Playfair 700), `.h3`, `.lead`, `.body`, `.statement`, `em` (plain emphasis in body text only, never inside a heading). `.points` > `.point` (`.point-icon`, `.point-k`, `.point-d`) for an icon list.
+- **Type**: `.label` and `.kicker` (a sentence-case line below the title, never above), `.title` (`.hero` bigger; DM Sans 700), `.h3`, `.lead`, `.body`, `.statement`, `em` (plain emphasis in body text only, never inside a heading). `.points` > `.point` (`.point-icon`, `.point-k`, `.point-d`) for an icon list.
 - **Panels**: `.side-panel` (first child of the slide: tinted block over the right 44%, holds `.panel-text`, `.panel-cta`, `.panel-sub`; the next element is the left content), `.note-band` (`.note-band-k` + `.note-band-d`), `.panel` (feature panel, see Visuals).
 - **Hero bits**: `.badge` (+`.badge-dot`), `.trust` > `.trust-item` + `.trust-divider`, `.btn .btn-primary|.btn-outline|.btn-ghost-dark`.
 - **Visuals**: `.window` (a plain soft tile: `.window-body`, or a direct `<img>`; no window bar or dots), `.bars` > `.bar[.on]` with `--h`, `.mini-stats`, `.visual` + `.float` / `.float.solid` floating tiles (keep them inside their own field, never across a split), `.panel` > `.fv-row` / `.fv-card[.wide]` / `.fv-track > .fv-fill` / `.fv-list > .fv-item` + `.pill .green|.blue|.dim|.warn|.red|.grape`, `.figure` + `.caption`.
-- **Content**: `.checklist[.two-col][.agenda]` > `.check` (`.check-icon` ✓ or 01…; `.agenda` turns the numbers into large Playfair numerals under a 1px rule), `.stats[.three]` > `.stat`, `.card[.featured|.tinted]` (`.card-flag`, `.card-tier`, `.card-big`, `.card-title`, `.card-desc`, `.card-head` > `.card-icon` + `.card-title` (icon beside the title), `.card-divider`), `.quotes` > `.quote[.tall]`, `.tags` > `.tag-pill[.hl]`, `.ticker` (items listed twice for a seamless loop), `.faq` > `.faq-item[.open]` (`button.faq-q`), `.phones` + `.phones-ctl`, `.cta-box` + `.cta-actions`, `.contact`.
+- **Content**: `.checklist[.two-col][.agenda]` > `.check` (`.check-icon` ✓ or 01…; `.agenda` turns the numbers into large DM Sans 800 numerals under a 1px rule), `.stats[.three]` > `.stat`, `.card[.featured|.tinted]` (`.card-flag`, `.card-tier`, `.card-big`, `.card-title`, `.card-desc`, `.card-head` > `.card-icon` + `.card-title` (icon beside the title), `.card-divider`), `.quotes` > `.quote[.tall]`, `.tags` > `.tag-pill[.hl]`, `.ticker` (items listed twice for a seamless loop), `.faq` > `.faq-item[.open]` (`button.faq-q`), `.phones` + `.phones-ctl`, `.cta-box` + `.cta-actions`, `.contact`.
 - **Tables**: `.table-wrap > table.data` (`tr.hl`, `.num`, `.yes`, `.no`, `.bad`). The first column is the row label and gets a coloured dot.
 - **Charts**: `.chart-k` sentence-case caption (commas, not middle dots, between its parts), then `.hbars` > `.hbar` (`style="--v:72%"`; `.hbar-icon`, `.hbar-label`, `.hbar-track > .hbar-fill`, `.hbar-val`) · `.donut-chart` = `.donut-side` + `.donut` (SVG with `.dn-track` and one `.dn-seg.tone-*` per segment, `pathLength="100"`, `style="--p:58;--o:0"` = length and start in %, + `.donut-center` > `.dc-big` + `.dc-cap`) + `.donut-side.right`; each side holds `.dc` (`.dc-head` > `.dc-k` + `.dc-v`, `.dc-d`) · `.meters` > `.meter` (`style="--v:72%"`; `.meter-val`, `.meter-track > .meter-fill > .meter-knob`, `.meter-k`, `.meter-d`) · `.line-chart` = `.lc-plot` + `.lc-legend`. The plot holds `.lc-y` (axis numbers, top to bottom), `.lc-area` and `.lc-x` (labels with `style="--x:40%"`). `.lc-area` holds one SVG (`viewBox="0 0 100 100" preserveAspectRatio="none"`) with a `g.lc-series.tone-*` per line: `.lc-fill` (area under the line, closed to y=100), `.lc-line`, and `.lc-pts` (`M x,y h0` per point, drawn as round dots). Then one `.lc-end.tone-*` per line (`style="--x:100%;--y:16%"`) with the last value in `<b>`. Coordinates: x = 0–100 across, y = 100 − value ÷ axis max × 100. The legend holds `.lc-key.tone-*` (`.lc-icon`, `div` > `.lc-k` + `.lc-d`, `.lc-v`).
 - **Diagrams**: `.process` (set `style="--n:5"`) > `.pnode` (`.pnode-text` > `.pnode-k` + `.pnode-d`, `.pnode-ring` = tinted disc with an icon) · `.tree` > `.tree-root > .tnode` + `.tree-kids` (set `style="--n:3"`) > `.tree-kid > .tnode` (`.tnode-icon` beside the text, `.tnode-k`, `.tnode-t`, `.tnode-d`).
@@ -704,7 +706,7 @@ Change `<title>`. Then the Base CSS goes inside `<style>`.
 <title>Atlas Platform Review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 ```
 
@@ -755,7 +757,6 @@ Change `<title>`. Then the Base CSS goes inside `<style>`.
   --radius-lg:    8px;
   --font-cjk:     'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;   /* Chinese text: always a sans font, never a serif (Ming) font */
   --font-sans:    'DM Sans', var(--font-cjk);
-  --font-serif:   'Playfair Display', var(--font-cjk);   /* slide titles and big numbers (700); CJK glyphs fall through to the sans CJK font */
   --font-mono:    'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;   /* code only */
   /* Type scale, authored at 1920×1080 */
   --fs-hero:      100px;
@@ -768,12 +769,12 @@ Change `<title>`. Then the Base CSS goes inside `<style>`.
   --letterbox:    #CCD1D5;             /* color around the stage on non-16:9 screens */
   --shell:        #BCC9D2;             /* phone frame */
   /* Side colours: decorate repeated items. Exact colour for fills; -ink = darker shade readable as text on light bg */
-  --c-mint:     #4A746A; --c-mint-rgb:     74,116,106;  --c-mint-ink:     #466E65;
+  --c-mint:     #2E8B6E; --c-mint-rgb:     46,139,110;  --c-mint-ink:     #226B55;
   --c-orange:   #D18237; --c-orange-rgb:   209,130,55;  --c-orange-ink:   #925B26;
   /* status only: the one exception to the four-colour rule, for failed / negative marks */
   --c-cinnabar: #E34234; --c-cinnabar-rgb: 227,66,52; --c-cinnabar-ink: #BD372B;
   --c-gray:     #999B9B; --c-gray-rgb:     153,155,155; --c-gray-ink:    #656666;
-  --c-grape:    #D66C44; --c-grape-rgb:    214,108,68; --c-grape-ink:    #9D4F32;
+  --c-grape:    #8A5A8C; --c-grape-rgb:    138,90,140; --c-grape-ink:    #74497A;
   --zoom:         1.0625;              /* content scale: 85% of the former 1.25 */
   --zoom-tall:    0.918;               /* tall layouts (wave, process, tree, quotes, phones): 85% of the former 1.08 */
   --pad-x:        109px;
@@ -814,7 +815,6 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 
 
 /* CJK glyphs are full-width and look about a third bigger than Latin at the same px size: hero titles step down; titles stay sans */
-:is(:lang(zh), :lang(ja), :lang(ko)) :is(.title, .h3, .statement) { font-family: var(--font-sans); }
 :is(:lang(zh), :lang(ja), :lang(ko)) .title.hero { font-size: calc(var(--fs-hero) * 0.74); letter-spacing: -0.01em; line-height: 1.18; }
 
 
@@ -895,9 +895,9 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 /* === 5. TYPOGRAPHY PRIMITIVES === */
 .label { display: block; align-self: flex-start; max-width: 1000px; font-size: var(--fs-label); font-weight: 600; line-height: 1.4; color: var(--text-2); margin: 16px 0 0; text-wrap: balance; }
 .center .label { align-self: center; text-align: center; }
-.title { font-family: var(--font-serif); font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.015em; line-height: 1.12; color: var(--text-1); text-wrap: balance; }
+.title { font-family: var(--font-sans); font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; color: var(--text-1); text-wrap: balance; }
 .title.hero { font-size: var(--fs-hero); letter-spacing: -0.02em; line-height: 1.06; }
-.h3 { font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
+.h3 { font-family: var(--font-sans); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
 .lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--text-2); max-width: 1000px; margin-top: 22px; }
 .body { font-size: var(--fs-body); line-height: 1.65; color: var(--text-2); }
 .kicker { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--c-orange-ink)); margin-top: 14px; }
@@ -954,10 +954,10 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 }
 .check b { color: var(--text-1); font-weight: 600; }
 .checklist.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; row-gap: 30px; }
-/* agenda: large Playfair numerals in the accent-ink colour hang left of each line, under a thin 1px rule */
+/* agenda: large DM Sans numerals (800) in the accent-ink colour hang left of each line, under a thin 1px rule */
 .checklist.agenda { column-gap: 72px; row-gap: 0; }
 .agenda .check { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; padding: 32px 0 34px; border-top: 1px solid var(--rule); }
-.agenda .check-icon { width: auto; height: auto; border-radius: 0; background: none; justify-content: flex-start; font-family: var(--font-serif); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: var(--c-orange-ink); font-variant-numeric: lining-nums tabular-nums; }
+.agenda .check-icon { width: auto; height: auto; border-radius: 0; background: none; justify-content: flex-start; font-family: var(--font-sans); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: var(--c-orange-ink); font-variant-numeric: lining-nums tabular-nums; }
 
 /* 7e-2. Points — tinted icon circle + coloured sentence-case label + text */
 .points { display: flex; flex-direction: column; gap: 44px; }
@@ -972,14 +972,14 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
   background: rgba(var(--mid-rgb),0.14); padding: var(--pad-top) var(--pad-x) var(--pad-bottom) 96px;
   display: flex; flex-direction: column; justify-content: center; }
 .side-panel + * { max-width: 48%; }
-.panel-text { font-family: var(--font-serif); font-size: 44px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--text-1); text-wrap: pretty; }
-.panel-cta { margin-top: 40px; font-family: var(--font-serif); font-size: 60px; font-weight: 700; letter-spacing: -0.01em; color: var(--c-orange-ink); }
+.panel-text { font-family: var(--font-sans); font-size: 44px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--text-1); text-wrap: pretty; }
+.panel-cta { margin-top: 40px; font-family: var(--font-sans); font-size: 60px; font-weight: 800; letter-spacing: -0.03em; color: var(--c-orange-ink); }
 .panel-sub { font-size: 24px; color: var(--text-2); margin-top: 8px; }
 
 /* 7e-4. Note band — soft tinted tile: label | 1px divider | text */
 .note-band { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 40px; margin-top: 48px;
   background: rgba(var(--mid-rgb),0.08); border-radius: var(--radius); padding: 30px 44px; }
-.note-band-k { font-family: var(--font-serif); font-size: 32px; font-weight: 700; line-height: 1.15; color: var(--text-1);
+.note-band-k { font-family: var(--font-sans); font-size: 32px; font-weight: 700; line-height: 1.15; color: var(--text-1);
   padding-right: 40px; border-right: 1px solid var(--rule); }
 .note-band-d { font-size: 21px; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
 
@@ -998,7 +998,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .bar.on { background: var(--accent); }
 .mini-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
 
-.mini-val { font-family: var(--font-serif); font-size: 36px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+.mini-val { font-family: var(--font-sans); font-size: 36px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
 .mini-val small { font-size: 22px; color: var(--tone-ink, var(--accent)); }
 .mini-label { font-size: var(--fs-label); color: var(--text-2); margin-top: 4px; }
 .mini-chg { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); margin-top: 6px; }
@@ -1012,7 +1012,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .float-icon { width: 54px; height: 54px; border-radius: 50%; background: rgba(var(--tone-rgb, var(--accent-rgb)),var(--tint-strong)); color: var(--tone-ink, var(--c-grape-ink)); display: flex; align-items: center; justify-content: center; font-size: 24px; }
 .float-text { font-size: 18px; line-height: 1.35; } .float-text strong { display: block; color: var(--text-1); } .float-text span { color: var(--text-3); }
 .float.solid { background: var(--field); box-shadow: var(--shadow-lg); display: block; animation-delay: 2s; }
-.float.solid .fv { font-family: var(--font-serif); font-size: 38px; font-weight: 700; color: var(--on-field); letter-spacing: -0.01em; }
+.float.solid .fv { font-family: var(--font-sans); font-size: 38px; font-weight: 700; color: var(--on-field); letter-spacing: -0.01em; }
 .float.solid .fl { font-size: var(--fs-label); color: rgba(var(--paper-rgb),0.78); margin-top: 2px; }
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
@@ -1023,7 +1023,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 
 .fv-card.wide { flex: 2; }
 .fv-label { font-size: var(--fs-label); color: var(--tone-ink, var(--text-2)); font-weight: 600; margin-bottom: 10px; }
-.fv-val { font-family: var(--font-serif); font-size: 44px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+.fv-val { font-family: var(--font-sans); font-size: 44px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
 .fv-track { height: 10px; border-radius: 5px; margin-top: 16px; background: var(--track); overflow: hidden; }
 .fv-fill { height: 100%; border-radius: 4px; background: var(--tone, var(--accent)); width: var(--w); transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--silk) 0.3s; }
 .slide.visible .fv-fill { transform: none; }
@@ -1045,7 +1045,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .stats.three { grid-template-columns: repeat(3, 1fr); }
 .stat { display: flex; flex-direction: column; background: rgba(var(--tone-rgb, var(--accent-rgb)),var(--tint)); border-radius: var(--radius); padding: 44px 40px 44px; }
 .stat-value { align-self: flex-start; display: flex; align-items: baseline; gap: 4px; margin-bottom: 20px;
-  font-family: var(--font-serif); font-size: 100px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+  font-family: var(--font-sans); font-size: 100px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
   color: var(--tone-ink, var(--accent)); }
 .stat-suffix { font-size: 50%; font-weight: 700; letter-spacing: 0; }
 .stat-label { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); margin-bottom: 10px; }
@@ -1056,9 +1056,9 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .card { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left;
   padding: 44px 40px 42px; background: rgba(var(--tone-rgb, var(--accent-rgb)),var(--tint)); border-radius: var(--radius); }
 .card-tier { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); margin-bottom: 16px; }
-.card-big { font-family: var(--font-serif); font-size: 84px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-variant-numeric: lining-nums tabular-nums; }
+.card-big { font-family: var(--font-sans); font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-variant-numeric: lining-nums tabular-nums; }
 .card-big small { font-family: var(--font-sans); font-size: 24px; font-weight: 500; color: var(--text-3); letter-spacing: 0; }
-.card-title { font-family: var(--font-serif); font-size: 36px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; text-wrap: balance; }
+.card-title { font-family: var(--font-sans); font-size: 36px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; text-wrap: balance; }
 .card-desc { font-size: 24px; color: var(--text-2); line-height: 1.55; margin-top: 14px; text-wrap: pretty; }
 .card-divider { align-self: stretch; height: 1px; background: rgba(var(--tone-rgb, var(--accent-rgb)),0.25); margin: 28px 0 26px; }
 .card .checklist { margin-top: 0; gap: 16px; align-self: stretch; text-align: left; }
@@ -1083,7 +1083,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .quotes { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: 24px; }
 .quote { background: rgba(var(--tone-rgb, var(--accent-rgb)),var(--tint)); border-radius: var(--radius); padding: 32px 36px; display: flex; flex-direction: column; }
 .quote.tall { grid-row: span 2; justify-content: space-between; }
-.quote-mark { font-family: var(--font-serif); font-size: 96px; line-height: 0.6; color: var(--tone-ink, var(--accent)); height: 40px; }
+.quote-mark { font-family: var(--font-sans); font-size: 96px; line-height: 0.6; color: var(--tone-ink, var(--accent)); height: 40px; }
 .quote-text { font-size: 23px; line-height: 1.6; color: var(--text-1); margin: 14px 0 22px; flex: 1; }
 .quote.tall .quote-text { font-size: 30px; }
 .author { display: flex; align-items: center; gap: 16px; }
@@ -1093,7 +1093,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .author-role { font-size: var(--fs-label); color: var(--text-3); margin-top: 2px; }
 
 /* 7k. Statement (big quote slide) */
-.statement { font-family: var(--font-serif); font-size: 92px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; max-width: 1500px; }
+.statement { font-family: var(--font-sans); font-size: 92px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; max-width: 1500px; }
 .statement-by { margin-top: 56px; }
 
 /* 7l. Tag cloud (integration pills) */
@@ -1147,7 +1147,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .wstep.now .wstep-dot { box-shadow: var(--badge-shadow), 0 0 0 12px rgba(var(--tone-rgb, var(--accent-rgb)),0.18); }
 .wstep-when { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); font-variant-numeric: tabular-nums; }
 .wstep.now .wstep-when::after { content: ' \2014  now'; color: var(--text-1); }
-.wstep-t { font-family: var(--font-serif); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; margin: 6px 0 6px; }
+.wstep-t { font-family: var(--font-sans); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; margin: 6px 0 6px; }
 .wstep-d { font-size: 20px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
 
 /* 7o-2. Process diagram — a row of tinted discs with an icon; text alternates above/below, joined by 1px stems */
@@ -1179,7 +1179,7 @@ em { font-style: italic; font-family: inherit; color: inherit; font-weight: inhe
 .tnode-icon { grid-row: 1 / span 3; width: 88px; height: 88px; border-radius: 50%;
   background: rgba(var(--tone-rgb, var(--accent-rgb)),var(--tint-strong)); color: var(--tone-ink, var(--accent)); display: flex; align-items: center; justify-content: center; }
 .tnode-k { grid-column: 2; font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); }
-.tnode-t { grid-column: 2; font-family: var(--font-serif); font-size: 32px; font-weight: 700; letter-spacing: -0.01em; margin: 4px 0 4px; }
+.tnode-t { grid-column: 2; font-family: var(--font-sans); font-size: 32px; font-weight: 700; letter-spacing: -0.01em; margin: 4px 0 4px; }
 .tnode-d { grid-column: 2; font-size: 21px; line-height: 1.45; color: var(--text-2); }
 
 /* 7p. Table */
@@ -1206,7 +1206,7 @@ table.data .num { text-align: right; }
 .hbar-track { height: 42px; background: rgba(var(--ink-rgb),0.06); border-radius: 8px; overflow: hidden; }
 .hbar-fill { height: 100%; width: var(--v); border-radius: 8px; background: var(--tone, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--silk) 0.3s; }
 .slide.visible .hbar-fill { transform: none; }
-.hbar-val { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; min-width: 84px; text-align: right; }
+.hbar-val { font-family: var(--font-sans); font-size: 28px; font-weight: 700; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; min-width: 84px; text-align: right; }
 /* donut: ring of segments in the middle, callouts with thin leader lines on both sides */
 .donut-chart { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 40px; align-items: center; }
 .donut { position: relative; width: 500px; aspect-ratio: 1; }
@@ -1216,7 +1216,7 @@ table.data .num { text-align: right; }
 .slide.visible .dn-seg { opacity: 1; }
 .donut-center { position: absolute; inset: 22%; border-radius: 50%; background: var(--surface-2); box-shadow: var(--shadow-md);
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-.dc-big { font-family: var(--font-serif); font-size: 60px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-1); font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.dc-big { font-family: var(--font-sans); font-size: 60px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-1); font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
 .dc-cap { font-size: var(--fs-label); font-weight: 600; color: var(--text-3); margin-top: 10px; }
 .donut-side { display: flex; flex-direction: column; gap: 52px; }
 .dc { position: relative; padding-bottom: 18px; border-bottom: 1px solid rgba(var(--tone-rgb, var(--accent-rgb)),0.45); }
@@ -1225,7 +1225,7 @@ table.data .num { text-align: right; }
 .dc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .donut-side.right .dc-head { flex-direction: row-reverse; }
 .dc-k { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); }
-.dc-v { font-family: var(--font-serif); font-size: 44px; font-weight: 700; letter-spacing: -0.01em; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
+.dc-v { font-family: var(--font-sans); font-size: 44px; font-weight: 700; letter-spacing: -0.01em; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
 .dc-d { font-size: 20px; line-height: 1.45; color: var(--text-2); margin-top: 6px; }
 /* line chart: soft gridlines, one coloured line + tint per series, end-value bubbles, tinted icon legend on the right */
 .line-chart { display: grid; grid-template-columns: 1fr 420px; column-gap: 140px; align-items: center; }
@@ -1242,7 +1242,7 @@ table.data .num { text-align: right; }
   box-shadow: 0 0 0 5px var(--surface-2); opacity: 0; transition: opacity 0.5s ease 1.5s; }
 .lc-end b { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); padding: 6px 16px; border-radius: var(--radius); white-space: nowrap;
   background: var(--surface-2); box-shadow: var(--shadow-md);
-  font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
+  font-family: var(--font-sans); font-size: 24px; font-weight: 700; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
 .slide.visible .lc-end { opacity: 1; }
 .lc-x { grid-column: 2; position: relative; height: 22px; }
 .lc-x span { position: absolute; left: var(--x); transform: translateX(-50%); font-size: var(--fs-label); font-weight: 600; color: var(--text-3); }
@@ -1251,11 +1251,11 @@ table.data .num { text-align: right; }
   background: rgba(var(--tone-rgb, var(--accent-rgb)),var(--tint)); border-radius: var(--radius); }
 .lc-k { font-size: var(--fs-label); font-weight: 600; color: var(--tone-ink, var(--accent)); }
 .lc-d { font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); margin-top: 4px; }
-.lc-v { font-family: var(--font-serif); font-size: 48px; font-weight: 700; letter-spacing: -0.01em; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
+.lc-v { font-family: var(--font-sans); font-size: 48px; font-weight: 700; letter-spacing: -0.01em; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
 /* vertical meters: rounded rails with a coloured fill and an icon knob on top */
 .meters { display: flex; justify-content: center; align-items: flex-end; gap: 64px; }
 .meter { display: flex; flex-direction: column; align-items: center; width: 170px; text-align: center; }
-.meter-val { font-family: var(--font-serif); font-size: 52px; font-weight: 700; letter-spacing: -0.01em; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
+.meter-val { font-family: var(--font-sans); font-size: 52px; font-weight: 700; letter-spacing: -0.01em; color: var(--tone-ink, var(--accent)); font-variant-numeric: lining-nums tabular-nums; }
 .meter-track { width: 48px; height: 440px; border-radius: 22px; background: rgba(var(--ink-rgb),0.06); display: flex; align-items: flex-end; margin: 52px 0 26px; }
 .meter-fill { position: relative; width: 100%; height: var(--v); border-radius: 22px; background: var(--tone, var(--accent)); opacity: 0; transform: translateY(36px); transition: opacity 1s var(--silk) 0.3s, transform 1.2s var(--silk) 0.3s; }
 .slide.visible .meter-fill { opacity: 1; transform: none; }
@@ -1284,7 +1284,7 @@ table.data .num { text-align: right; }
 .mock-card { background: var(--surface-2); border-radius: 12px; padding: 16px; }
 .mock-line { height: 9px; border-radius: 5px; background: var(--bg-alt); margin-top: 8px; }
 .mock-line.a { background: var(--accent); width: 45%; } .mock-line.s { width: 70%; }
-.mock-big { font-family: var(--font-serif); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.mock-big { font-family: var(--font-sans); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
 .mock-nav { margin-top: auto; display: flex; justify-content: space-around; padding: 14px 0 20px; border-top: 1px solid var(--rule); background: var(--surface-2); margin-left: -18px; margin-right: -18px; }
 .mock-nav i { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-alt); display: block; } .mock-nav i.on { background: var(--accent); }
 
@@ -1343,11 +1343,11 @@ table.data .num { text-align: right; }
 .ts-field .float.solid .fl { color: var(--text-2); }
 .slide.dark .ts-meta { color: rgba(var(--paper-rgb),0.62); }
 
-/* 7u. Section divider: the whole slide is the base colour. Big Playfair numeral hangs left of the title under a thin 1px rule;
+/* 7u. Section divider: the whole slide is the base colour. Big DM Sans numeral (800) hangs left of the title under a thin 1px rule;
    on the right one short line in light text and a small muted range line; title and short line share a baseline. */
 .section-grid { display: grid; grid-template-columns: 1.7fr 5.3fr 5fr; column-gap: 40px; align-items: last baseline;
   border-top: 1px solid rgba(var(--paper-rgb),0.28); padding-top: 44px; }
-.section-num { font-family: var(--font-serif); font-size: 120px; font-weight: 700; line-height: 1; color: var(--c-orange); font-variant-numeric: lining-nums tabular-nums; }
+.section-num { font-family: var(--font-sans); font-size: 120px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c-orange); font-variant-numeric: lining-nums tabular-nums; }
 .section-grid .title { font-size: 84px; line-height: 1.08; }
 .section-line { font-size: var(--fs-lead); line-height: 1.4; color: rgba(var(--paper-rgb),0.92); }
 .section-range { grid-column: 3; font-size: var(--fs-label); color: rgba(var(--paper-rgb),0.6); margin-top: 16px; }
