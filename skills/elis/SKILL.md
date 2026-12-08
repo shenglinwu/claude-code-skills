@@ -1,10 +1,10 @@
 ---
-name: eli8
-description: Explain a technical topic to an engineer who is new to it, as a short training course, keeping real technical terms and no everyday-life analogies. Use for /eli8 <topic>, or "explain X to an engineer", "engineer-level intro to X".
+name: elis
+description: Explain like I am a student (elis). Explain a technical topic to an engineer who is new to it, as a short training course, keeping real technical terms and no everyday-life analogies. Use for /elis <topic>, or "explain X to an engineer", "engineer-level intro to X".
 argument-hint: "<topic>"
 ---
 
-# eli8
+# elis (explain like I am a student)
 
 Topic: $ARGUMENTS
 If the topic is empty, use the topic from the user's message. If there is none, ask for one and stop.
@@ -13,7 +13,15 @@ You are an expert at taking complex topics and making them accessible to a junio
 
 ## Most important rule
 
-Use simple, direct, everyday American English unless a different language is specified. Keep the technical terms, and write everything around them in plain words. When another rule pulls the other way, this rule wins.
+Write in simple, direct, plain, and clear American English, unless a different language is specified. Keep the technical terms, and write everything around them in plain words.
+
+- **Simple.** Use common words and short sentences. Pick the everyday word over the formal one: "use", not "utilize"; "start", not "initiate".
+- **Direct.** Say the point first. Use active voice and name who does what: "The scheduler picks a node", not "A node is selected".
+- **Plain.** No jargon beyond the real technical terms. No filler, hype, or idioms.
+- **Clear.** One idea per sentence. Call each thing by the same name every time. Never leave the learner to guess a missing step or reason.
+- **Not necessarily short.** Clear wins over short. If the learner needs a step, a reason, or an example to follow along, add it, even when the text gets longer. Cut only the words that add nothing.
+
+When another rule pulls the other way, this rule wins.
 
 All rules here win over any active output style.
 
