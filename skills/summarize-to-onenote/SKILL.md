@@ -30,8 +30,21 @@ Technical terms stay in English in every language (elis rule).
 | Code, commands, parameter names | 'Maple Mono NF CN' 10pt (keep it even for Chinese inside code) | same as its paragraph |
 | Heading 1, Heading 2 | Aptos / JhengHei | 18 pt / 9 pt |
 | Heading 3, Heading 4 | Aptos / JhengHei | 9 pt / 6 pt |
+| Tables | lines shown: `<table border="1">` (a CSS border is dropped by OneNote and the lines are hidden) | cells as normal text |
 
 `scripts/style_page.py` applies all of these. Do not hand-write the inline styles.
+
+### OneNote quirks the scripts work around
+
+These were tested on live pages. Do not undo them in the scripts.
+
+| OneNote does this | So the scripts do this |
+|---|---|
+| Hides table lines unless the `<table>` has `border="1"` | `style_page.py` writes `border="1"`; `check_page.py` flags `border:0px`; `restyle_page.py` turns lines back on |
+| Drops the style of the first run after `<br />` (code font, bold, italic) | A newline after every `<br />` becomes a throwaway space run that takes the loss |
+| Moves the style of an item that holds a sub-list onto an inner `<p>` | `check_page.py` accepts it when that `<p>` has the spacing; `restyle_page.py` leaves it alone |
+| Loses spacing and fonts, or splits the list, when one `<li>` (or the `<p>` in it) is replaced | `restyle_page.py` replaces whole lists and tables only |
+| Deletes the element just before a list when the list is replaced, if that element's id number is higher than the list's | `restyle_page.py` sends that element and the list together in one command |
 
 ## Steps
 
@@ -56,11 +69,12 @@ Technical terms stay in English in every language (elis rule).
 
 7. **Verify.** Download the saved page and check it:
    - `download-bytes-to-file` with `target=/me/onenote/pages/<page-id>/content` and `outputPath=<scratchpad>/saved.html` (the file must not exist yet; use a new name each time).
-   - `python3 -I ~/.claude/skills/summarize-to-onenote/scripts/check_page.py <scratchpad>/saved.html`
-   - If it reports problems, fix them in place: download again with `?includeIDs=true`, run `scripts/restyle_page.py <saved-with-ids.html> <cmds.json>`, and send the commands to `update-onenote-page-content` in groups of about 16. Then check again.
+   - `python3 -I ~/.claude/skills/summarize-to-onenote/scripts/check_page.py <scratchpad>/saved.html <scratchpad>/onenote.html`
+     The second file is the one you sent. With it, the check also flags code that lost its font. It flags hidden table lines too.
+   - If it reports problems, fix them in place: download again with `?includeIDs=true`, run `scripts/restyle_page.py <saved-with-ids.html> <cmds.json> <scratchpad>/onenote.html`, and send the commands to `update-onenote-page-content` in groups of about 16. Then download and check again, and compare the page text with onenote.html, so you know no heading or paragraph went missing.
 
-8. **Report** to the user: page title, both links, and a short table of what the check confirmed (fonts, spacing). Say plainly if anything could not be read or did not stay in place. OneNote always sets the page base font to Calibri. Every run carries its own font, so only text the user types later starts in Calibri. Mention this once.
+8. **Report** to the user: page title, both links, and a short table of what the check confirmed (fonts, spacing, table lines). Say plainly if anything could not be read or did not stay in place. OneNote always sets the page base font to Calibri. Every run carries its own font, so only text the user types later starts in Calibri. Mention this once.
 
 ## Editing an existing page
 
-If the user changes a formatting rule for a page that already exists, download it with `?includeIDs=true`, run `restyle_page.py`, send the replace commands, and verify with `check_page.py`. The user may have edited the page by hand. Keep their edits and change only what the rule covers.
+If the user changes a formatting rule for a page that already exists, download it with `?includeIDs=true`, run `restyle_page.py` (add the first sent file as the third argument if you still have it, to restore lost code fonts), send the replace commands, and verify with `check_page.py`. The user may have edited the page by hand. Keep their edits and change only what the rule covers.

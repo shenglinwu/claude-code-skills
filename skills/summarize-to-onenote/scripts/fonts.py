@@ -19,6 +19,15 @@ HEADING = {
     "h3": "font-size:12pt;color:#5b9bd5;margin-top:9pt;margin-bottom:6pt",
     "h4": "font-size:12pt;color:#5b9bd5;font-style:italic;margin-top:9pt;margin-bottom:6pt",
 }
+# OneNote shows table lines only for the border attribute. A CSS border on
+# <table> or <td> is dropped and the page comes back with border:0px.
+TABLE_OPEN = '<table border="1" style="border-collapse:collapse">'
+
+# OneNote drops the style of the first run after <br />. The newline becomes a
+# throwaway whitespace run that takes the loss, so the next real run (often
+# code) keeps its font.
+BR = "<br />\n"
+
 HEADING_MARGIN = {
     "h1": (18, 9), "h2": (18, 9), "h3": (9, 6), "h4": (9, 6),
 }
