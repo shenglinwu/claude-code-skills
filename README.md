@@ -12,17 +12,17 @@ A **skill** is a folder of instructions that Claude Code loads when the task mat
 | `skills/arch-flow-explainer/` | arch-flow-explainer | Draws system architecture and call flows as a single self-contained HTML file with an inline SVG picture. |
 | `skills/cortex-palette/` | cortex-palette The older brand colors (Cortex Blue plus named accents). Used only when you ask for Cortex colors by name. `nice-palette` is the default. |
 | `skills/daily-briefing/` | daily-briefing | Reads a list of news feeds, picks 40 tech items from the past 24 hours, summarizes and translates them, and builds one HTML page with the source links. It can also publish that page to Vercel. |
-| `skills/eli8/` | eli8 | Explains a technical topic to an engineer who is new to it, in plain words but with the real technical terms. It teaches like a short training course: the idea before each command, what each step does and why, what you should see, and a recap at the end. Writes a tutorial document with `nice-document` by default, or a slide deck with `nice-presentation` when you ask for a presentation. A different document type or skill you name wins. |
+| `skills/elis/` | elis (explain like I am a student) | Explains a technical topic to an engineer who is new to it, in plain words but with the real technical terms. It teaches like a short training course: the idea before each command, what each step does and why, what you should see, and a recap at the end. Writes a tutorial document with `nice-document` by default, or a slide deck with `nice-presentation` when you ask for a presentation. A different document type or skill you name wins. |
 | `skills/nice-document/` | nice-document | Builds polished A4 documents (white papers, reports, briefs) as one HTML file. On screen it is one long web page with a linked contents list and a contents sidebar that stays in view. A PDF with A4 pages is optional and made only when asked. Uses the nice-palette base color plus orange, grape and mint only, with red kept for problem tags. Ships with a 9-page sample and a small color script. |
 | `skills/nice-palette/` | nice-palette | The default colors for any HTML Claude builds. The default palette is `galaxy`: a slate base color (`#324856`) with ochre, plum and green side colors. You can pick another named palette: `blue-green` (the old default, with mint, orange, cinnabar, gold, grape, amber-brown and gray), `steel-blue`, or `natural` (gray-blue base with amber, mauve, green). |
 | `skills/nice-presentation/` | nice-presentation | Builds colorful 16:9 HTML slide decks in the nice-palette colors. Takes an optional base color or palette name (such as `galaxy` or `natural`), and ships with three sample decks and a small color script. |
 | `skills/prompt-clarity/` | prompt-clarity (`pc`) | Rewrites only the unclear wording of your prompt, then asks whether to run it. |
 | `skills/prompt-optimization/` | prompt-optimization (`po`) | Does a fuller prompt rewrite (success criteria, structure, scope), then asks whether to run it. |
-| `skills/summarize-to-onenote/` | summarize-to-onenote | Reads an article from a link, writes an `eli8`-style summary, and saves it as a new OneNote page (Shenglin Notebook, Summary section by default). Aptos for normal text, Microsoft JhengHei for Chinese letters, Maple Mono NF CN for code, fixed paragraph and heading spacing. Its scripts apply the fonts and spacing and then check the saved page. Needs the OneNote (Microsoft 365) MCP server. |
+| `skills/summarize-to-onenote/` | summarize-to-onenote | Reads an article from a link, writes an `elis`-style summary, and saves it as a new OneNote page (Shenglin Notebook, Summary section by default). Aptos for normal text, Microsoft JhengHei for Chinese letters, Maple Mono NF CN for code, fixed paragraph and heading spacing. Its scripts apply the fonts and spacing and then check the saved page. Needs the OneNote (Microsoft 365) MCP server. |
 | `output-styles/plain/` | Plain | Makes Claude answer in simple, short, everyday English for a non-native reader. |
 | `output-styles/eli5/` | eli5 | Makes Claude explain everything as if you know nothing about the topic, with big pictures and very few words. |
 
-The older folders have their own `README.md` with the details. For `daily-briefing`, `eli8`, `nice-document`, `nice-palette`, `nice-presentation`, and `summarize-to-onenote`, the `SKILL.md` file is the only documentation so far.
+The older folders have their own `README.md` with the details. For `daily-briefing`, `elis`, `nice-document`, `nice-palette`, `nice-presentation`, and `summarize-to-onenote`, the `SKILL.md` file is the only documentation so far.
 
 ## How the pieces fit together
 
@@ -45,10 +45,10 @@ The older folders have their own `README.md` with the details. For `daily-briefi
    nice-presentation ── takes its colors from ─────────────┤
    nice-document ────── takes its colors from ─────────────┘
    cortex-palette ── only when you ask for Cortex colors
-   eli8 ── document by default ──▶ nice-document
+   elis ── document by default ──▶ nice-document
         └─ presentation ────────▶ nice-presentation
    daily-briefing ── works on its own, can publish to Vercel
-   summarize-to-onenote ── writes with eli8 rules ──▶ OneNote page
+   summarize-to-onenote ── writes with elis rules ──▶ OneNote page
 ```
 
 An output style is always on once you select it, and only one style is active at a time. The two prompt skills run only when you ask for them. The `nice-palette` skill is the default color source for anything visual. `nice-presentation` and `nice-document` take their colors from it (galaxy by default). `arch-flow-explainer` uses its blue-green colors, because diagrams need more colors than galaxy has. The presentation and document skills use only four of its colors (the base color plus orange, grape and mint), with red kept for problem tags. The older `cortex-palette` starts only when you ask for Cortex colors by name.
@@ -63,7 +63,7 @@ ln -s "$PWD/skills/arch-flow-explainer"  ~/.claude/skills/arch-flow-explainer
 ln -s "$PWD/skills/avoid-ui-smells"      ~/.claude/skills/avoid-ui-smells
 ln -s "$PWD/skills/cortex-palette"       ~/.claude/skills/cortex-palette
 ln -s "$PWD/skills/daily-briefing"       ~/.claude/skills/daily-briefing
-ln -s "$PWD/skills/eli8"                 ~/.claude/skills/eli8
+ln -s "$PWD/skills/elis"                 ~/.claude/skills/elis
 ln -s "$PWD/skills/nice-document"        ~/.claude/skills/nice-document
 ln -s "$PWD/skills/nice-palette"         ~/.claude/skills/nice-palette
 ln -s "$PWD/skills/nice-presentation"    ~/.claude/skills/nice-presentation
@@ -133,7 +133,7 @@ claude-code-skills/
     │   ├── SKILL.md
     │   ├── news-sources.lst        ← starter feed list, copied on first run
     │   └── briefing-config.md      ← starter settings, copied on first run
-    ├── eli8/
+    ├── elis/
     │   └── SKILL.md
     ├── nice-document/
     │   ├── SKILL.md
@@ -174,6 +174,6 @@ description: When to use this skill, written so Claude can match it to a request
 The instructions Claude follows once the skill is loaded.
 ```
 
-Skills that describe a habit rather than a command, such as `nice-palette`, are meant to start on their own and are never typed. `cortex-palette` starts only when you name it in a request. The two prompt skills and `eli8` are meant to be typed with a slash.
+Skills that describe a habit rather than a command, such as `nice-palette`, are meant to start on their own and are never typed. `cortex-palette` starts only when you name it in a request. The two prompt skills and `elis` are meant to be typed with a slash.
 
 One detail to know: in this session Claude Code lists a skill under its **folder** name, not the `name:` field in the header. The two prompt skills set `name: pc` and `name: po` but sit in folders called `prompt-clarity` and `prompt-optimization`. If typing `/pc` does not find the skill, type `/prompt-clarity` instead, or rename the folder to match the header.

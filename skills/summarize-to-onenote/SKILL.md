@@ -1,6 +1,6 @@
 ---
 name: summarize-to-onenote
-description: Read a web article from a link, write an /eli8-style summary, and save it as a new OneNote page (default Shenglin Notebook, Summary section) with the user's fonts and spacing. Use for /summarize-to-onenote <url>, or "summarize this link to OneNote", "save a summary of <url> in OneNote".
+description: Read a web article from a link, write an /elis-style summary, and save it as a new OneNote page (default Shenglin Notebook, Summary section) with the user's fonts and spacing. Use for /summarize-to-onenote <url>, or "summarize this link to OneNote", "save a summary of <url> in OneNote".
 argument-hint: "<url> [notebook=<name>] [section=<name>] [language=<language>]"
 ---
 
@@ -19,7 +19,7 @@ Turn one article link into one OneNote page. If no URL is given, ask for one and
 | Language | Traditional Chinese, with words people commonly use in Taiwan (記憶體, 最佳化, 預設, 程式, 資料, 品質, 使用者 ...) | `language=<language>` or the user's words |
 | Pictures | None. Use OneNote tables for comparisons and step lists | user asks for images |
 
-Technical terms stay in English in every language (eli8 rule).
+Technical terms stay in English in every language (elis rule).
 
 ## Formatting rules (the user's standing rules)
 
@@ -37,7 +37,7 @@ Technical terms stay in English in every language (eli8 rule).
 
 1. **Read the article.** Call the `web-fetch` agent with the full URL. Ask it for a faithful outline: exact title, author, date, every section heading in order, the main points, key terms (original wording plus any English term), all numbers, tables, step lists, and short code quoted verbatim, and which parts failed to load. If the page cannot be read, or part of it is missing, tell the user. Do not fill gaps with guesses.
 
-2. **Load the eli8 rules.** Invoke the `eli8` skill for its writing rules (plain words around real technical terms, a short definition at first use, no everyday-life analogies, each section opens with a sentence linking it to the one before, explain every table in words). The output type here is a OneNote page, not the nice-document HTML page, because the user named OneNote.
+2. **Load the elis rules.** Invoke the `elis` skill for its writing rules (plain words around real technical terms, a short definition at first use, no everyday-life analogies, each section opens with a sentence linking it to the one before, explain every table in words). The output type here is a OneNote page, not the nice-document HTML page, because the user named OneNote.
 
 3. **Write the summary as plain HTML** in the scratchpad, for example `<scratchpad>/summary.html`. Use only: `<title>`, `h1`-`h4`, `p`, `ul`/`ol`/`li`, `table`/`tr`/`th`/`td`, `b`/`strong`, `i`/`em`, `a href`, `code`, `pre`. No `style` attributes. Content shape:
    - `<title>`: the article's topic in the page language, ending with （摘要） (or "(Summary)" in English).
