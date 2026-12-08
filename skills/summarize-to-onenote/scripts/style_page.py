@@ -12,8 +12,8 @@ import sys
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fonts import (BODY_SIZE, HEADING, LATIN, MONO, MONO_SIZE, PARA_MARGIN,  # noqa: E402
-                   split_cjk)
+from fonts import (BODY_SIZE, BR, HEADING, LATIN, MONO, MONO_SIZE,  # noqa: E402
+                   PARA_MARGIN, TABLE_OPEN, split_cjk)
 
 BLOCKS = {"p", "li", "td", "th", "h1", "h2", "h3", "h4", "pre"}
 
@@ -42,7 +42,7 @@ class Styler(HTMLParser):
         elif tag in ("ul", "ol"):
             self.emit(f"<{tag}>")
         elif tag == "table":
-            self.emit('<table style="border:1px solid;border-collapse:collapse">')
+            self.emit(TABLE_OPEN)
         elif tag == "tr":
             self.emit("<tr>")
         elif tag in BLOCKS:
@@ -50,7 +50,7 @@ class Styler(HTMLParser):
             if tag in HEADING:
                 self.emit(f'<{tag} style="{HEADING[tag]}">')
             elif tag in ("td", "th"):
-                self.emit(f'<td style="border:1px solid;{PARA_MARGIN}">')
+                self.emit(f'<td style="{PARA_MARGIN}">')
                 if tag == "th":
                     self.bold += 1
             elif tag == "pre":
@@ -67,7 +67,7 @@ class Styler(HTMLParser):
         elif tag == "a":
             self.href = a.get("href")
         elif tag == "br":
-            self.emit("<br />")
+            self.emit(BR)
 
     def handle_endtag(self, tag):
         if tag == "title":
