@@ -4,7 +4,7 @@ http://feeds.feedburner.com/MachineLearningMastery
 https://web-proxy-smoky.vercel.app/marktechpost/feed
 https://web-proxy-smoky.vercel.app/google/rss/topics/CAAqIAgKIhpDQkFTRFFvSEwyMHZNRzFyZWhJQ1pXNG9BQVAB?hl=en-US&gl=US&ceid=US:en
 https://rsshub-sand-nine.vercel.app/juejin/category/ai
-https://www.linuxtoday.com/feed/
+https://www.linuxtoday.com/blog/feed/
 https://thenewstack.io/feed/
 https://feed.infoq.com/
 https://tools.wingzero.tw/rss
@@ -26,5 +26,9 @@ https://hnrss.org/frontpage
 # Added 2026-11-24: Taiwan AI news (Traditional Chinese), full text
 https://www.aiposthub.com/rss/
 
-# Added 2026-11-27: ai-muninn local AI benchmarks (Traditional Chinese), blurbs only
+# Added 2026-11-27
 https://ai-muninn.com/zh-TW/feed.xml
+
+# Added 2026-12-01
+https://codelove.tw/feed
+https://penchan.co/rss.xml
