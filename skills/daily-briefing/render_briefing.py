@@ -22,7 +22,7 @@ items.json:
 }
 
 All strings are plain text; this script escapes them. Empty categories are dropped.
-The design (Hallmark, Loom theme) lives in CSS below; change it here, not per run.
+The design (Hallmark layout, slate accent on cool neutrals) lives in CSS below; change it here, not per run.
 """
 import html
 import json
@@ -30,10 +30,11 @@ import re
 import sys
 
 CSS = """/* Hallmark · shape: Index-First · genre: editorial · theme: Loom (deal 3/3, seed daily-tech-news-digest-09bf·62e8f143·2026-12-02·r0) · redesign: full · copy: verbatim
- * hero: Ledge, the masthead sits low on the ink rule over the day's contents · nav: edge-aligned, a home link to the contents then the category row, sticky, ink rule under · footer: none, the last story ends the page · imagery: none · signature: the day's headlines as a ruled contents page on the first screen · loom: ecru, dark mode warm charcoal
- * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+ * hero: Ledge, the masthead sits low on the ink rule over the day's contents · nav: edge-aligned, a home link to the contents then the category row, sticky, ink rule under · footer: none, the last story ends the page · imagery: none · signature: the day's headlines as a ruled contents page on the first screen · paper: cool neutral, dark mode cool charcoal
+ * axes: light/sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a contents page fits any digest; made it this one by numbering every story once and running the number through index, margin and anchor */
 /* Hallmark · waive 44c · Index-First, the contents section starts at 321px on the same first screen · forty headlines are why a reader opens the briefing, so the masthead stays short and the contents fill the fold */
+/* Restyled for avoid-ui-smells: no ecru paper, no display serif, no indigo; slate #324856 accent, sans display */
 /* Hallmark · answered F1 · the one straight quote sits inside a pip install command, where straight quotes are correct */
 /* Hallmark · answered F2 · copy is verbatim news text; the three-period ellipsis is the source's own */
 :root {
@@ -45,20 +46,20 @@ CSS = """/* Hallmark · shape: Index-First · genre: editorial · theme: Loom (d
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
   --container: 1200px; --gutter: 64px; --gap-columns: 40px; --section-gap-s: 64px; --section-gap: 96px; --section-gap-l: 128px; --measure: 40em;
   --z-sticky-nav: 300;
-  --color-paper: oklch(95.5% 0.014 85); --color-paper-2: oklch(92% 0.022 84); --color-paper-3: oklch(85% 0.032 80);
-  --color-ink: oklch(21% 0.012 60); --color-ink-2: oklch(31% 0.012 60); --color-muted: oklch(46% 0.014 62);
-  --color-rule: oklch(83% 0.022 84); --color-rule-ink: oklch(21% 0.012 60);
-  --color-accent: oklch(34% 0.115 267); --color-accent-2: oklch(43% 0.125 267); --color-accent-ink: oklch(95.5% 0.014 85); --color-focus: oklch(43% 0.15 267);
-  --font-display: "Libre Caslon Display", "Iansui", "Noto Serif TC", "PMingLiU", ui-serif, Georgia, serif;
+  --color-paper: oklch(98.5% 0.003 235); --color-paper-2: oklch(95.5% 0.006 235); --color-paper-3: oklch(90% 0.01 235);
+  --color-ink: oklch(21% 0.015 235); --color-ink-2: oklch(31% 0.015 235); --color-muted: oklch(47% 0.015 235);
+  --color-rule: oklch(87% 0.008 235); --color-rule-ink: oklch(21% 0.015 235);
+  --color-accent: oklch(39.5% 0.04 235); --color-accent-2: oklch(31% 0.035 235); --color-accent-ink: oklch(98.5% 0.003 235); --color-focus: oklch(47% 0.08 235);
+  --font-display: var(--font-body);
   --font-body: "Hanken Grotesk", "Iansui", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
-  --rule-hair: 1px; --rule-ink: 2px; --display-weight: 400; --tracking-display: -0.01em;
+  --rule-hair: 1px; --rule-ink: 2px; --display-weight: 500; --tracking-display: -0.02em;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-paper: oklch(28% 0.012 65); --color-paper-2: oklch(32.5% 0.014 66); --color-paper-3: oklch(37% 0.016 68);
-    --color-ink: oklch(87% 0.014 85); --color-ink-2: oklch(81% 0.014 85); --color-muted: oklch(71% 0.016 75);
-    --color-rule: oklch(39% 0.014 66); --color-rule-ink: oklch(66% 0.014 80);
-    --color-accent: oklch(79% 0.07 267); --color-accent-2: oklch(85% 0.06 267); --color-accent-ink: oklch(28% 0.012 65); --color-focus: oklch(79% 0.1 267);
+    --color-paper: oklch(22% 0.012 235); --color-paper-2: oklch(26.5% 0.014 235); --color-paper-3: oklch(31% 0.016 235);
+    --color-ink: oklch(91% 0.006 235); --color-ink-2: oklch(84% 0.008 235); --color-muted: oklch(72% 0.012 235);
+    --color-rule: oklch(35% 0.014 235); --color-rule-ink: oklch(68% 0.012 235);
+    --color-accent: oklch(79% 0.05 225); --color-accent-2: oklch(86% 0.04 225); --color-accent-ink: oklch(22% 0.012 235); --color-focus: oklch(79% 0.08 225);
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -109,7 +110,7 @@ a:active { color: var(--color-accent-2); }
 
 .item { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-2xl); }
 .item-meta { display: grid; align-content: start; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); line-height: 1.5; }
-.item-meta .big { font-family: var(--font-display); font-size: var(--text-num); line-height: 1; color: var(--color-ink); margin-bottom: var(--space-xs); }
+.item-meta .big { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); font-size: var(--text-num); line-height: 1; color: var(--color-ink); margin-bottom: var(--space-xs); }
 .item-meta .src { color: var(--color-ink); font-weight: 500; }
 .item-body { max-width: var(--measure); display: grid; gap: var(--space-md); overflow-wrap: anywhere; }
 .item h3 { font-size: var(--text-title); font-weight: 500; line-height: 1.45; }
@@ -141,14 +142,14 @@ a:active { color: var(--color-accent-2); }
 """
 
 
-# Web fonts: Latin in Hanken Grotesk and Libre Caslon Display, Chinese in Iansui (芫荽).
+# Web fonts: Latin in Hanken Grotesk, Chinese in Iansui (芫荽).
 # Google serves Iansui in unicode-range slices, so a page loads only the characters it uses.
 # Offline, the page falls back to the system fonts in the stacks above.
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500'
-    '&amp;family=Iansui&amp;family=Libre+Caslon+Display&amp;display=swap">'
+    '&amp;family=Iansui&amp;display=swap">'
 )
 
 # Back to the masthead and the contents list; the house is drawn in the text colour.
@@ -158,14 +159,14 @@ HOME = (
     '<path d="M6.5 13.5v-4h3v4"/></svg>目錄</a></li>'
 )
 
-# A folded newspaper: masthead bar, a picture block and column lines, in the page's indigo on ecru.
+# A folded newspaper: masthead bar, a picture block and column lines, in the page's slate on white.
 FAVICON = "data:image/svg+xml," + (
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
-    "<path d='M4 6h20v20H7a3 3 0 0 1-3-3z' fill='%23f4efe5' stroke='%23283372' stroke-width='2' stroke-linejoin='round'/>"
-    "<path d='M24 11h4v12a3 3 0 0 1-3 3h-1' fill='%23f4efe5' stroke='%23283372' stroke-width='2' stroke-linejoin='round'/>"
-    "<rect x='7.5' y='9' width='13' height='3.5' fill='%23283372'/>"
-    "<rect x='7.5' y='15' width='6' height='6' fill='%23283372' opacity='.4'/>"
-    "<path d='M15.5 15.5h5M15.5 18.5h5M15.5 21.5h5' stroke='%23283372' stroke-width='1.5'/>"
+    "<path d='M4 6h20v20H7a3 3 0 0 1-3-3z' fill='%23f7f9fa' stroke='%23324856' stroke-width='2' stroke-linejoin='round'/>"
+    "<path d='M24 11h4v12a3 3 0 0 1-3 3h-1' fill='%23f7f9fa' stroke='%23324856' stroke-width='2' stroke-linejoin='round'/>"
+    "<rect x='7.5' y='9' width='13' height='3.5' fill='%23324856'/>"
+    "<rect x='7.5' y='15' width='6' height='6' fill='%23324856' opacity='.4'/>"
+    "<path d='M15.5 15.5h5M15.5 18.5h5M15.5 21.5h5' stroke='%23324856' stroke-width='1.5'/>"
     "</svg>"
 )
 
