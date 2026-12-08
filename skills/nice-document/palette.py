@@ -5,9 +5,11 @@ PRESETS = {'steel-blue': '#4682B4', 'blue-green': '#0D98BA', 'teal': '#2A9D8F', 
 # Any other name or hex gets the blue-green side colours (BASE_SIDES).
 BASE_SIDES = {'orange': ('#FF8C00', '#9B5500'), 'grape': ('#6F2DA8', '#6F2DA8'), 'mint': ('#00AB78', '#007653')}
 PALETTES = {
-    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': '#D66C44', 'mint': '#4A746A'}),
-    'natural': ('#6C838B', {'orange': '#BB7748', 'grape': '#9E6D70', 'mint': '#7F726A'}),
+    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': '#8A5A8C', 'mint': '#2E8B6E'}),
+    'natural': ('#6C838B', {'orange': '#C7901E', 'grape': '#9E6D70', 'mint': '#3D8B5A'}),
 }
+# Approved -ink (text) colours, used instead of the computed ones. Slots not listed here are darkened until readable.
+INKS = {'#8A5A8C': '#74497A', '#2E8B6E': '#226B55', '#C7901E': '#8A6010', '#3D8B5A': '#2F6E47'}
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def hx(c): return '#%02X%02X%02X' % tuple(round(max(0, min(255, v))) for v in c)
 def mix(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
@@ -24,7 +26,7 @@ def slots(name, bg):
             out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {ink};')
         return out
     for slot, h in PALETTES[name.lower()][1].items():
-        ink = rgb(h)
+        ink = rgb(INKS.get(h.upper(), h))
         while contrast(ink, bg) < 4.5: ink = tuple(v * 0.95 for v in ink)  # readable text on bg
         out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {hx(ink)};')
     return out

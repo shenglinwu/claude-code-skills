@@ -2,11 +2,12 @@ import colorsys, sys
 PRESETS = {'steel-blue': '#4682B4', 'blue-green': '#0D98BA', 'teal': '#2A9D8F', 'plum': '#9A4A9A', 'amber': '#C27530'}
 # Full nice-palette palettes: a base colour plus three side colours that fill the
 # orange / grape / mint slots. Orange stays "warning" and mint stays "success".
+# A slot is a fill hex or a (fill, ink) pair; without an ink it is derived from the fill.
 # Any other name or hex gets the blue-green side colours (BASE_SIDES).
 BASE_SIDES = {'orange': ('#FF8C00', '#9B5500'), 'grape': ('#6F2DA8', '#6F2DA8'), 'mint': ('#00AB78', '#007653')}
 PALETTES = {
-    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': '#D66C44', 'mint': '#4A746A'}),
-    'natural': ('#6C838B', {'orange': '#BB7748', 'grape': '#9E6D70', 'mint': '#7F726A'}),
+    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': ('#8A5A8C', '#74497A'), 'mint': ('#2E8B6E', '#226B55')}),
+    'natural': ('#6C838B', {'orange': ('#C7901E', '#8A6010'), 'grape': '#9E6D70', 'mint': ('#3D8B5A', '#2F6E47')}),
 }
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def hx(c): return '#%02X%02X%02X' % tuple(round(max(0, min(255, v))) for v in c)
@@ -23,9 +24,10 @@ def slots(name, bg):
         for slot, (h, ink) in BASE_SIDES.items():
             out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {ink};')
         return out
-    for slot, h in PALETTES[name.lower()][1].items():
-        ink = rgb(h)
-        while contrast(ink, bg) < 4.5: ink = tuple(v * 0.95 for v in ink)  # readable text on bg
+    for slot, v in PALETTES[name.lower()][1].items():
+        h, fixed = v if isinstance(v, tuple) else (v, None)   # (fill, hand-set ink) or fill only
+        ink = rgb(fixed or h)
+        while contrast(ink, bg) < 4.5: ink = tuple(c * 0.95 for c in ink)  # readable text on bg
         out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {hx(ink)};')
     return out
 # Hand-set values for named palettes whose nice-palette design fixes them exactly
