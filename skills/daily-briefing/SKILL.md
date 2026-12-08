@@ -21,6 +21,7 @@ Use these defaults unless the user says otherwise in their request or in the `br
 - **Suggestions:** after each summary, add about 100 English words (roughly 150–250 Chinese characters) under the heading 「建議」, covering the likely impact on the reader and concrete actions they could take. Users can turn this off.
 - **Page title:** 科技新聞精選 followed by the date. Leave the audience out of the title.
 - **Output files:** `briefing-YYYY-MM-DD.html` in the working folder, where the date is today's date in the user's time zone, worked out at run time (never a date from an earlier run, an old file name, or this skill's text). Every run also overwrites `briefing-today.html` in the same folder with an exact copy of the file it just made, so the user can reload one fixed file to see the latest briefing. See step 7.
+- **Keep:** the dated briefings from the last 7 days, today included. After today's files are saved and checked, delete older `briefing-YYYY-MM-DD.html` and `briefing-YYYY-MM-DD.log` files from the working folder. See step 7.
 - **Vercel publishing:** after `briefing-today.html` passes the step 7 check, redeploy it to production on the Vercel project named under "Publishing" in `briefing-config.md`, so the live URL always shows the latest briefing. See step 8. If that section is missing or says "Publish to Vercel: no", skip step 8.
 
 ## Starter files
@@ -121,7 +122,7 @@ Before delivering, run checks in code:
 - For Chinese output, `render_briefing.py` turns ASCII punctuation into full-width where it touches Chinese text, and prints a `check punctuation:` line for each ASCII mark it was not sure about. Read each line: fix the real ones in the JSON (for example `MoE,AA` becomes `MoE，AA`) and render again; leave code, numbers and names as they are.
 - For Chinese output, search the title, summary and advice text for 萬, 億, 兆 and 千兆 next to parameters, token counts, speeds, throughput or sizes, and rewrite them in the English number form (step 4, technical numbers).
 
-### 7. Save both files and confirm the copy
+### 7. Save both files, confirm the copy, and delete old briefings
 
 This step is required on every run. The run isn't finished until `briefing-today.html` holds today's briefing.
 
@@ -132,6 +133,19 @@ This step is required on every run. The run isn't finished until `briefing-today
    - **No access to the user's folder:** send both files to the user and say that they need to replace `briefing-today.html` themselves.
 3. Check the result by listing or reading back the folder. `briefing-today.html` must have the same size as today's dated file (or the same hash, where you can compute one), and its `<title>` must contain today's date. If either check fails, copy again once, check again, and if it still fails, tell the user plainly that `briefing-today.html` was not updated.
 4. If the dated file couldn't be written, leave `briefing-today.html` as it was, so it never points at a half-written briefing.
+5. Delete old briefings, but only after item 3 passed. If any check above failed, delete nothing, so the user never loses an older briefing on a bad run. Keep every dated file from the last 7 days, which is today and the 6 days before it in the user's time zone, and delete each `briefing-YYYY-MM-DD.html` and `briefing-YYYY-MM-DD.log` with an older date. Read the date from the file name, not from the file's modified time. Touch only files whose whole name matches one of those two patterns: never delete `briefing-today.html`, `news-sources.lst`, `briefing-config.md`, `vercel-site/`, or anything else. In a bash or zsh shell, run this from the working folder; it prints each file it deletes:
+   ```
+   python3 - <<'PY'
+   import datetime, pathlib, re
+   cutoff = (datetime.date.today() - datetime.timedelta(days=6)).isoformat()
+   for p in sorted(pathlib.Path(".").iterdir()):
+       m = re.fullmatch(r"briefing-(\d{4}-\d{2}-\d{2})\.(html|log)", p.name)
+       if m and p.is_file() and m.group(1) < cutoff:
+           p.unlink()
+           print("deleted", p.name)
+   PY
+   ```
+   On Windows PowerShell, which has no `<<` here-documents, save the same Python lines to a file in a temporary folder and run `python <that file>` from the working folder. Through a file bridge, list the folder and delete the same files one by one. With no access to the user's folder, tell the user which old files they can delete. Then list the folder again and confirm that no dated briefing or log older than the cutoff is left and that today's dated file and `briefing-today.html` are still there.
 
 ### 8. Redeploy to Vercel
 
@@ -152,6 +166,7 @@ The local files from step 7 are the main output. A failed deploy never undoes th
 Then tell the user:
 
 - the output paths (the dated file and `briefing-today.html`), and that the copy was checked
+- which old dated briefings and logs were deleted (or that none were older than 7 days, or why the cleanup was skipped)
 - the Vercel result: the live URL, and that it was checked (or why the deploy was skipped or failed)
 - how many feeds were read, which failed (and the error), and which had no items in the window
 - how many stories were skimmed, and the item count
