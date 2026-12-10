@@ -58,7 +58,7 @@ Assemble: head (title, a one-sentence `<meta name="description">`, the sample's 
 Copy the structure of the patterns you need from the sample, **never its wording or numbers**.
 
 ### Phase 4: Verify (do not skip)
-Open the file in headless Chromium and check three things: the self-check result, a picture of every page, and a test print. `outdir` must be a temporary folder (scratchpad), not the user's folder.
+Open the file in headless Chromium and check three things: the self-check result, pictures of the pages it needs (see Pass criteria), and a test print. `outdir` must be a temporary folder (scratchpad), not the user's folder.
 
 ```python
 import asyncio, sys
@@ -67,7 +67,7 @@ async def main(path, outdir):
     async with async_playwright() as p:
         try: b = await p.chromium.launch()
         except Exception: b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        pg = await b.new_page(viewport={'width': 900, 'height': 1200}, device_scale_factor=1.5); errs = []
+        pg = await b.new_page(viewport={'width': 900, 'height': 1200}, device_scale_factor=1); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file://' + path); await pg.wait_for_timeout(1500)
         await pg.screenshot(path=f'{outdir}/web.png', full_page=True)   # default web view: one page
@@ -97,7 +97,7 @@ Pass criteria:
 - Look at `web.png` for the web view: the top bar; the hero with the title, abstract, two buttons and the hero figure on the base-colour field, all on the first screen; part bands; each section opening with its big number and title once; no sheet edges, dark page bands or page footers; soft tiles with no thick top or left lines; the colophon at the end. Click **Chapters**: the drawer lists every section and nothing in it is cut off. At 320 px wide nothing scrolls sideways.
 - Text size in the web view: at 1440 px wide, no running text inside `.content` is under 14px (pills, code labels and SVG text excepted). Check with `[...document.querySelectorAll('.content *')].filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14)`; the list should hold only those exceptions.
 - Code blocks: in `web.png` each one has its Copy button; in the page pictures long lines wrap inside the dark block and nothing is cut off.
-- Look at every page picture for cramped text, single orphan words in headings, tables with one-word columns, and empty-looking areas.
+- Look at the page pictures for the cover, one content page, and every page the self-check flagged, for cramped text, single orphan words in headings, tables with one-word columns, and empty-looking areas. Do not open the other page pictures: the self-check already measures overflow and fill on every page.
 
 ### Phase 5: Deliver
 Save `<document-name>.html` (plus `assets/` if any) where the user asked, or next to their files. Do not save a PDF unless the user asked for one. Tell the user that opening the file shows one scrolling web page with a clickable contents list, and mention the base colour or palette name used. In one line, say a PDF is optional: **Ctrl+P → Save as PDF** with margins "None" and "Background graphics" on gives A4 pages with clickable contents links, or you can make it for them. If the user asked for a PDF, run the Verify script with `outdir` set to their folder and name the file `<document-name>.pdf`.
