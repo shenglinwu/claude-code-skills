@@ -9,37 +9,37 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   NICE-PRESENTATION — ClearWave design system on a fixed
+   SL-PRESENTATION — ClearWave design system on a fixed
    1920×1080 stage. Edit :root tokens to re-theme the deck.
    ========================================================== */
 
 /* === 1. TOKENS === */
 :root {
-  --bg:           #E9F0F6;
-  --bg-alt:       #DEE8F2;
-  --surface:      #F4F8FA;
-  --surface-2:    #FCFDFE;             /* light tile surface (never pure white) */
-  --paper:        #F7F9FC;             /* slide paper: tinted off-white */
-  --paper-rgb:    247,249,252;         /* = --paper as r,g,b */
+  --bg:           #E2F3F7;
+  --bg-alt:       #D3ECF3;
+  --surface:      #F0F9FB;
+  --surface-2:    #FBFDFE;             /* light tile surface (never pure white) */
+  --paper:        #F4FAFC;             /* slide paper: tinted off-white */
+  --paper-rgb:    244,250,252;         /* = --paper as r,g,b */
   --on-field:     var(--paper);        /* text and marks on the base-colour field */
-  --rule:         #E0EAF3;             /* 1px frames, table and row lines */
-  --field:        #3F75A2;             /* base-colour field: title-slide right side, section and dark slides */
-  --field-rgb:    63,117,162;            /* = --field as r,g,b */
+  --rule:         #D7EEF4;             /* 1px frames, table and row lines */
+  --field:        #0B7C97;             /* base-colour field: title-slide right side, section and dark slides */
+  --field-rgb:    11,124,151;            /* = --field as r,g,b */
   --tint:         0.10;                /* tile tint over the paper (8 to 14%) */
   --tint-strong:  0.14;
-  --accent:       #386890;
-  --accent-mid:   #4682B4;
-  --accent-light: #87AECE;
-  --accent-rgb:   56,104,144;          /* = --accent as r,g,b */
-  --mid-rgb:      70,130,180;          /* = --accent-mid as r,g,b */
-  --light-rgb:    135,174,206;          /* = --accent-light as r,g,b */
+  --accent:       #0A748D;
+  --accent-mid:   #0D98BA;
+  --accent-light: #62BCD2;
+  --accent-rgb:   10,116,141;          /* = --accent as r,g,b */
+  --mid-rgb:      13,152,186;          /* = --accent-mid as r,g,b */
+  --light-rgb:    98,188,210;          /* = --accent-light as r,g,b */
   --accent-ghost: rgba(var(--accent-rgb),0.08);
   --accent-border:rgba(var(--accent-rgb),0.15);
-  --ink:          #0E1B25;             /* darkest text and shadow colour */
-  --ink-rgb:      14,27,37;            /* = --ink as r,g,b */
-  --text-1:       #0E1B25;
-  --text-2:       #3A5164;
-  --text-3:       #6C8193;
+  --ink:          #0E2025;             /* darkest text and shadow colour */
+  --ink-rgb:      14,32,37;            /* = --ink as r,g,b */
+  --text-1:       #0E2025;
+  --text-2:       #3A5C64;
+  --text-3:       #6C8B93;
   --border:       rgba(var(--ink-rgb),0.08);
   --track:        rgba(var(--ink-rgb),0.08);   /* light gray rails, tracks and the timeline ribbon */
   --badge-shadow: 0 3px 10px rgba(var(--ink-rgb),0.10);   /* soft drop shadow under small floating marks */
@@ -61,8 +61,8 @@
   --fs-body:      26px;
   --fs-small:     21px;
   --fs-label:     20px;
-  --letterbox:    #D1E0EC;             /* color around the stage on non-16:9 screens */
-  --shell:        #BCC8D2;             /* phone frame */
+  --letterbox:    #C2E5EE;             /* color around the stage on non-16:9 screens */
+  --shell:        #BCCED2;             /* phone frame */
   /* Side colours: decorate repeated items. Exact colour for fills; -ink = darker shade readable as text on light bg */
   --c-mint: #00AB78; --c-mint-rgb: 0,171,120; --c-mint-ink: #007653;
   --c-orange: #FF8C00; --c-orange-rgb: 255,140,0; --c-orange-ink: #9B5500;
@@ -1173,7 +1173,7 @@ body.editing [contenteditable="true"]:focus { outline-color: var(--accent); }
 </div>
 <script>
 /* ==========================================================
-   NICE-PRESENTATION CONTROLLER
+   SL-PRESENTATION CONTROLLER
    Stage scaling · navigation · reveal/counters · FAQ ·
    phone carousel · inline editing (E) · fullscreen (F)
    ========================================================== */
@@ -1301,7 +1301,7 @@ body.editing [contenteditable="true"]:focus { outline-color: var(--accent); }
   const toggleBtn = document.getElementById('editToggle');
   const hotzone = document.querySelector('.edit-hotzone');
   const toast = document.getElementById('editToast');
-  const storeKey = 'nice-presentation:' + location.pathname;
+  const storeKey = 'sl-presentation:' + location.pathname;
   function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('show'), 1800); }
   function toggleEdit() {
     editing = !editing;

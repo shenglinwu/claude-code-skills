@@ -182,11 +182,11 @@ Apply with `marker-end="url(#arrow-blue)"` on the path/line element.
 
 ## Color palette — choosing colors
 
-This skill ships with the **blue-green** palette of the `nice-palette` skill as its theme — all the hex values in the CSS above are drawn from it. It stays on blue-green even though nice-palette's default is now galaxy, because galaxy has too few colors for the diagram roles. Blue Green (`#0d98ba`), the base color, is reserved for the primary/origin role. Only deviate if the user explicitly asks for a different theme (e.g. "use the existing project palette", "make it monochrome"). The CSS class names (`.node-blue`, `.arr-blue`, …) are **stable semantic slot names** kept consistent across every diagram in a document set — keep the class names even though each now maps to a nice-palette color (the names come from the older Cortex palette, so `teal` is now gray and `green` is mint).
+This skill ships with the **blue-green** palette of the `sl-palette` skill as its theme — all the hex values in the CSS above are drawn from it. It stays on blue-green even though sl-palette's default is now galaxy, because galaxy has too few colors for the diagram roles. Blue Green (`#0d98ba`), the base color, is reserved for the primary/origin role. Only deviate if the user explicitly asks for a different theme (e.g. "use the existing project palette", "make it monochrome"). The CSS class names (`.node-blue`, `.arr-blue`, …) are **stable semantic slot names** kept consistent across every diagram in a document set — keep the class names even though each now maps to a sl-palette color (the names come from the older Cortex palette, so `teal` is now gray and `green` is mint).
 
 Six slots cover all roles. Pick by **semantic role**, not by component name. The same component can be a different color in different diagrams depending on what's being illustrated.
 
-| Slot (class) | Nice-palette color | Node fill / stroke | Use for |
+| Slot (class) | sl-palette color | Node fill / stroke | Use for |
 |---|---|---|---|
 | **blue** | Blue Green | `#e2f3f7` / `#0d98ba` | Primary orchestrator, control-plane services, control flows over admin Ethernet |
 | **purple** | Grape | `#eee6f5` / `#6f2da8` | Telemetry / aggregation services, secondary controllers, registration / correlation flows |
@@ -195,11 +195,11 @@ Six slots cover all roles. Pick by **semantic role**, not by component name. The
 | **amber** | Amber Brown | `#f3eae6` / `#a6674c` | Bootstrap / discovery / pre-staging services, site-local services |
 | **green** | Mint | `#e0f5ef` / `#00ab78` | Steady-state daemons, success states, post-provisioning operations |
 
-Need a seventh or eighth role? Use the remaining nice-palette side colors: Gold (fill `#ffd700`, stroke `#e6c200`, text `#796600`) and Cinnabar (`#e34234`, text `#bd372b`). Keep Cinnabar for errors and failures when the diagram shows status. Use solid fills only — **no gradients and no colored glow effects** anywhere.
+Need a seventh or eighth role? Use the remaining sl-palette side colors: Gold (fill `#ffd700`, stroke `#e6c200`, text `#796600`) and Cinnabar (`#e34234`, text `#bd372b`). Keep Cinnabar for errors and failures when the diagram shows status. Use solid fills only — **no gradients and no colored glow effects** anywhere.
 
 ### Flow-color legend categories
 
-The legend below the diagram has small colored bars for each category. Standard categorization (nice-palette color in parentheses):
+The legend below the diagram has small colored bars for each category. Standard categorization (sl-palette color in parentheses):
 
 - 🟦 **Blue** (Blue Green) — Control plane (admin Ethernet) — the everyday RPCs
 - 🟪 **Purple** (Grape) — Telemetry / registration / correlation

@@ -7,8 +7,12 @@
 # switch mid-session is seen on the next prompt. A style passed with
 # `claude --settings` is not visible here.
 #
-# Style "<Name>" maps to <name>-reminder.txt next to this script. A style
-# with no reminder file injects nothing.
+# Style "<Name>" maps to <name>-reminder.txt. The script looks next to
+# itself first (the manual install links every checklist into one folder),
+# then in output-styles/<name>/hooks/ of this repository (the plugin install
+# runs the script from inside the repository). A plugin style may be saved
+# as "<plugin>:<Name>"; the part before the colon is ignored. A style with no
+# reminder file injects nothing.
 
 input=$(cat)
 project_dir=${CLAUDE_PROJECT_DIR:-$(jq -r '.cwd // empty' <<<"$input" 2>/dev/null)}
@@ -25,8 +29,12 @@ for f in /etc/claude-code/managed-settings.json \
   [ -n "$style" ] && break
 done
 
+style=${style##*:}
 [[ $style =~ ^[A-Za-z0-9_-]+$ ]] || exit 0
-reminder="$(dirname "$0")/${style,,}-reminder.txt"
+name=${style,,}
+here=$(dirname "$0")
+reminder="$here/$name-reminder.txt"
+[ -r "$reminder" ] || reminder="$here/../../$name/hooks/$name-reminder.txt"
 [ -r "$reminder" ] || exit 0
 
 jq -Rs '{hookSpecificOutput:{hookEventName:"UserPromptSubmit",additionalContext:.},suppressOutput:true}' < "$reminder"

@@ -1,0 +1,16 @@
+{
+  "name": "sl-skills",
+  "owner": {
+    "name": "Shenglin Wu"
+  },
+  "metadata": {
+    "description": "Personal Claude Code skills and output styles"
+  },
+  "plugins": [
+    {
+      "name": "sl-skills",
+      "source": "./",
+      "description": "All skills plus the eli5 and Plain output styles, with the hook that keeps the active style's checklist in front of every reply"
+    }
+  ]
+}

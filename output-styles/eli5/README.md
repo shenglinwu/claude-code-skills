@@ -84,13 +84,15 @@ other    →  sends nothing
 Claude writes the reply
 ```
 
-A style named `<Name>` maps to `<name>-reminder.txt`, in lower case, in the folder where the script is linked. So a new style gets its own checklist once you add that one file.
+A style named `<Name>` maps to `<name>-reminder.txt`, in lower case, in the folder where the script is linked. So a new style gets its own checklist once you add that one file. When the script runs from the `sl-skills` plugin, nothing is linked, so it looks in `output-styles/<name>/hooks/` of the plugin instead. A style saved with the plugin name in front, such as `sl-skills:eli5`, works the same as `eli5`.
 
 When you pick a style in `/config`, Claude Code saves it to the project's `.claude/settings.local.json`. The script reads that file on your next message, so a switch in the middle of a session works. One limit: a style passed on the command line with `claude --settings` never reaches a file, so the script cannot see it.
 
 The script needs `jq`, a small command line program for reading and building JSON. It reads the settings files with `jq`, and it also uses `jq` to wrap the checklist in the JSON shape the hook must return. `suppressOutput: true` keeps that text off your screen, so you never see the checklist itself.
 
 ## Install
+
+The simple way is the `sl-skills` plugin. It installs the style, the checklists, and the hook together, with no settings to merge. See Install in the main `README.md`. The steps below are for an install by hand.
 
 Three pieces have to be in place. The paths below are for a machine where the home configuration folder is `/root/.claude`. Adjust them if yours is elsewhere.
 

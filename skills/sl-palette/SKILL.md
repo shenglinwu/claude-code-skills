@@ -1,11 +1,11 @@
 ---
-name: "nice-palette"
+name: "sl-palette"
 description: "Default colour theme for any HTML Claude builds (pages, presentations, dashboards, reports, charts, SVG): galaxy palette, slate base #324856 plus ochre #D18237, plum #8A5A8C and green #2E8B6E side colours. Named palettes to pick from: galaxy (default), blue-green, steel-blue, natural. Use unless the user names other colours."
 ---
 
-# Nice Palette
+# SL Palette
 
-The user's default colour theme. Apply it to **every HTML file or HTML-based output you hand-build**: web pages, HTML presentations (the nice-presentation skill already uses it), dashboards, reports, charts (Chart.js, D3, Plotly, SVG), emails written in HTML, and inline HTML/SVG visuals.
+The user's default colour theme. Apply it to **every HTML file or HTML-based output you hand-build**: web pages, HTML presentations (the sl-presentation skill already uses it), dashboards, reports, charts (Chart.js, D3, Plotly, SVG), emails written in HTML, and inline HTML/SVG visuals.
 
 Don't apply it when:
 - the user names other colours, a brand, or another theme for this output (theirs wins), or
@@ -14,7 +14,7 @@ Don't apply it when:
 
 ## Choosing a palette
 
-Four named palettes. Use **galaxy** unless the user names another one ("use the blue-green palette", "natural colours", `/nice-palette natural`).
+Four named palettes. Use **galaxy** unless the user names another one ("use the blue-green palette", "natural colours", `/sl-palette natural`).
 
 | Palette | Base | Side colours | Where the details are |
 |---|---|---|---|

@@ -7,7 +7,7 @@ description: "Restraint rules for every HTML Claude generates (pages, web apps, 
 
 Rules for any HTML Claude makes, so the result reads as designed by a person who cared about the user, not as the statistical average of template sites. They come from the user's guide "LLM UI Smells & How to Avoid Them".
 
-Use them together with whatever other skill shapes the page (nice-palette, nice-document, nice-presentation, arch-flow-explainer, hallmark, dataviz and so on): those choose the colours and layout system, this one decides what is allowed onto the page. Where another skill's instruction would create one of the smells below, this skill wins, and you say so when you hand the page over.
+Use them together with whatever other skill shapes the page (sl-palette, sl-document, sl-presentation, arch-flow-explainer, hallmark, dataviz and so on): those choose the colours and layout system, this one decides what is allowed onto the page. Where another skill's instruction would create one of the smells below, this skill wins, and you say so when you hand the page over.
 
 ## The one test
 

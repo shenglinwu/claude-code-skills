@@ -50,7 +50,7 @@ These were tested on live pages. Do not undo them in the scripts.
 
 1. **Read the article.** Call the `web-fetch` agent with the full URL. Ask it for a faithful outline: exact title, author, date, every section heading in order, the main points, key terms (original wording plus any English term), all numbers, tables, step lists, and short code quoted verbatim, and which parts failed to load. If the page cannot be read, or part of it is missing, tell the user. Do not fill gaps with guesses.
 
-2. **Load the elis rules.** Invoke the `elis` skill for its writing rules (plain words around real technical terms, a short definition at first use, no everyday-life analogies, each section opens with a sentence linking it to the one before, explain every table in words). The output type here is a OneNote page, not the nice-document HTML page, because the user named OneNote.
+2. **Load the elis rules.** Invoke the `elis` skill for its writing rules (plain words around real technical terms, a short definition at first use, no everyday-life analogies, each section opens with a sentence linking it to the one before, explain every table in words). The output type here is a OneNote page, not the sl-document HTML page, because the user named OneNote.
 
 3. **Write the summary as plain HTML** in the scratchpad, for example `<scratchpad>/summary.html`. Use only: `<title>`, `h1`-`h4`, `p`, `ul`/`ol`/`li`, `table`/`tr`/`th`/`td`, `b`/`strong`, `i`/`em`, `a href`, `code`, `pre`. No `style` attributes. Content shape:
    - `<title>`: the article's topic in the page language, ending with （摘要） (or "(Summary)" in English).

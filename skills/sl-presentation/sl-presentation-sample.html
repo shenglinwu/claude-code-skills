@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   NICE-PRESENTATION — ClearWave design system on a fixed
+   SL-PRESENTATION — ClearWave design system on a fixed
    1920×1080 stage. Edit :root tokens to re-theme the deck.
    ========================================================== */
 
@@ -1173,7 +1173,7 @@ body.editing [contenteditable="true"]:focus { outline-color: var(--accent); }
 </div>
 <script>
 /* ==========================================================
-   NICE-PRESENTATION CONTROLLER
+   SL-PRESENTATION CONTROLLER
    Stage scaling · navigation · reveal/counters · FAQ ·
    phone carousel · inline editing (E) · fullscreen (F)
    ========================================================== */
@@ -1301,7 +1301,7 @@ body.editing [contenteditable="true"]:focus { outline-color: var(--accent); }
   const toggleBtn = document.getElementById('editToggle');
   const hotzone = document.querySelector('.edit-hotzone');
   const toast = document.getElementById('editToast');
-  const storeKey = 'nice-presentation:' + location.pathname;
+  const storeKey = 'sl-presentation:' + location.pathname;
   function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('show'), 1800); }
   function toggleEdit() {
     editing = !editing;
