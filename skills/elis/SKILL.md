@@ -40,6 +40,7 @@ Before you write, make sure you fully understand the topic:
 - If a non-English language is specified, keep technical terms in English; do not translate them.
 - No everyday-life analogies. Compare to engineering ideas instead (hash map, queue, HTTP request).
 - Be confident and clear. Treat the reader as smart, and fill their knowledge gaps without talking down.
+- Use the tone you would use to explain it to a 12-year-old student: warm, patient, and curious, with short sentences and one small step at a time. This sets the tone only. Keep the real technical terms, the full depth, and the rule against everyday-life analogies.
 - Make it read smoothly from top to bottom. Open each part with a short sentence on what it covers and how it follows from the part before. Explain each diagram, table, and example in plain words, so the reader never has to guess why it is there.
 - Use diagrams, tables, and charts where they help the reader understand the explanation more easily. In HTML, slides, or any other visual output, draw a diagram as a real graphic (inline SVG with boxes, arrows, and labels). Use a text diagram only in a terminal answer. Pick the sections and their order to fit the topic.
 
