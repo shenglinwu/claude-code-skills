@@ -70,6 +70,22 @@ Inside a Claude Code session, `/plugin marketplace add shenglinwu/claude-code-sk
 
 Then start a new session and pick eli5 or Plain in `/config` to turn a writing style on. The hook needs `jq`, a small program for reading JSON, so install it if `jq --version` fails.
 
+A style from a plugin has the plugin name in front, so the styles are named `sl-skills:eli5` and `sl-skills:Plain`. `/config` saves the right name for you. To turn a style on for every session, put the full name in `~/.claude/settings.json`:
+
+```json
+{
+  "outputStyle": "sl-skills:eli5"
+}
+```
+
+A plain `"outputStyle": "eli5"` matches no style when the plugin is installed, so Claude Code uses its default style.
+
+If this machine had the install by hand before, remove it, or every skill loads twice and the checklist is sent twice:
+
+1. Delete the links in `~/.claude/skills`, `~/.claude/output-styles` and `~/.claude/hooks` that point into this repository.
+2. Remove the `UserPromptSubmit` entry that runs `style-reminder.sh` from `~/.claude/settings.json`. The plugin runs the hook now.
+3. Change `"outputStyle": "eli5"` to `"outputStyle": "sl-skills:eli5"` (or `"Plain"` to `"sl-skills:Plain"`).
+
 Plugin skills carry the plugin name in front, such as `/sl-skills:elis`. To get later changes from this repository:
 
 ```bash

@@ -125,7 +125,7 @@ ln -s "$PWD/output-styles/eli5/hooks/style-reminder.sh" ~/.claude/hooks/style-re
 }
 ```
 
-The `outputStyle` line turns eli5 on for every session. If you prefer to switch it on by hand instead, leave that line out and pick eli5 in `/config` when you want it.
+The `outputStyle` line turns eli5 on for every session. If you prefer to switch it on by hand instead, leave that line out and pick eli5 in `/config` when you want it. With the `sl-skills` plugin, the style name is `sl-skills:eli5` instead, and you merge only that line, not the hook block.
 
 Start a new Claude Code session after any of these changes.
 
