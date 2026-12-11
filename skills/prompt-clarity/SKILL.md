@@ -23,7 +23,7 @@ The subagent's returned message is the clarity-enhanced prompt.
 
 ## Step 2 — Present and offer choices (in this session)
 
-First print the full clarity-enhanced prompt as your visible reply text, so the user can read it before deciding. Do not skip it, shorten it, or put it only inside a tool call. Only after the prompt is printed, use the `AskUserQuestion` tool to ask whether to execute it, with these four options: "Yes, execute it", "Save for next prompt", "Edit for next prompt", and "No, just keep the prompt". The question dialog can hide text printed earlier in the turn, so also put the full clarity-enhanced prompt in the `preview` field of each option.
+First print the full clarity-enhanced prompt as your visible reply text, so the user can read it before deciding. Do not skip it, shorten it, or put it only inside a tool call. Only after the prompt is printed, use the `AskUserQuestion` tool to ask whether to execute it, with these four options: "Yes, execute it", "Save for next prompt", "Edit for next prompt", and "No, just keep the prompt". Give each option only a `label` and a short `description`, and keep the prompt text out of the tool call: the dialog can reject a `preview` field, and a long prompt copied into the call can break its JSON input. The dialog can hide text printed earlier in the turn, so say in the question that the prompt is printed above.
 
 If the user selects **"Yes, execute it"**, execute the clarity-enhanced prompt faithfully in this session, following all relevant skills and instructions as if the user had typed the enhanced prompt directly.
 
