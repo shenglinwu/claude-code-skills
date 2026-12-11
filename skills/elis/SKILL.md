@@ -54,14 +54,14 @@ Every output is a short training course for a junior engineer, not a command pla
 
 ## Output type and skill
 
-By default, write a step-by-step tutorial document: an HTML page that reads from top to bottom like a training course. Build it with the nice-document skill, then give the user the link.
+By default, write a step-by-step tutorial document: an HTML page that reads from top to bottom like a training course. Build it with the sl-document skill, then give the user the link.
 
 Pick the output type and the skill that builds it:
 
 | The user asks for | Output | Build it with |
 |---|---|---|
-| Nothing special (default) | Tutorial document | nice-document skill |
-| A presentation (slides, a deck, a talk) | Slide deck | nice-presentation skill |
+| Nothing special (default) | Tutorial document | sl-document skill |
+| A presentation (slides, a deck, a talk) | Slide deck | sl-presentation skill |
 | Another type of document (for example a cheatsheet) | That type | The skill that fits that type, if there is one |
 | A named skill | What that skill makes | The named skill |
 

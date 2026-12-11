@@ -1,6 +1,6 @@
 # cortex-palette
 
-An older set of colors for anything Claude draws for you: web pages, slides, charts, dashboards, diagrams, reports. It is no longer the default. `nice-palette` is the default now, and this skill starts only when you ask for the Cortex palette or Cortex colors by name.
+An older set of colors for anything Claude draws for you: web pages, slides, charts, dashboards, diagrams, reports. It is no longer the default. `sl-palette` is the default now, and this skill starts only when you ask for the Cortex palette or Cortex colors by name.
 
 ## The two colors that carry the identity
 
@@ -43,11 +43,11 @@ When you have asked for Cortex colors and another visual skill is running, the C
 | theme-factory | Do not pick a preset theme. Hand it the Cortex hex values as a custom theme. |
 | nvidia-presentation | Replace the NVIDIA green accent with Cortex Blue. Keep the dark background. |
 | vizro-analytics, frontend-design, frontend-slides | Pass `CORTEX_CATEGORICAL` as the chart series list and Cortex Blue as the primary brand color. |
-| drawio, excalidraw-diagram, arch-flow-explainer (which now defaults to nice-palette) | Color the boxes and arrows from this palette, and keep Cortex Blue for the main or starting box. |
+| drawio, excalidraw-diagram, arch-flow-explainer (which now defaults to sl-palette) | Color the boxes and arrows from this palette, and keep Cortex Blue for the main or starting box. |
 
 ## Turning it on
 
-Ask for it by name, for example "use the Cortex palette" or "use Cortex colors". Without that, Claude uses `nice-palette`.
+Ask for it by name, for example "use the Cortex palette" or "use Cortex colors". Without that, Claude uses `sl-palette`.
 
 ## Install
 

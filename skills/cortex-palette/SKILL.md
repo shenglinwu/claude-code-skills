@@ -1,11 +1,11 @@
 ---
 name: cortex-palette
-description: Opt-in Cortex color palette (Cortex Blue + companion cyan + 12 named accents). Use only when the user asks for the Cortex palette or Cortex colors by name. It is not the default theme; the nice-palette skill is.
+description: Opt-in Cortex color palette (Cortex Blue + companion cyan + 12 named accents). Use only when the user asks for the Cortex palette or Cortex colors by name. It is not the default theme; the sl-palette skill is.
 ---
 
 # Cortex Palette
 
-An older color palette the user can ask for by name. It is **not** the default: the `nice-palette` skill is the user's default theme. Apply this palette only when the user asks for "Cortex" colors, the Cortex palette, or Cortex Blue.
+An older color palette the user can ask for by name. It is **not** the default: the `sl-palette` skill is the user's default theme. Apply this palette only when the user asks for "Cortex" colors, the Cortex palette, or Cortex Blue.
 
 ## Style rules (non-negotiable)
 
@@ -235,4 +235,4 @@ When the user has asked for the Cortex palette and another visual skill is also 
 
 - Not a font/typography spec — only colors. Pair with whatever typography the active design skill chooses.
 - Not a layout system — only color tokens. Layout decisions belong to the host skill.
-- Not the default — without an explicit request for Cortex colors, use `nice-palette` instead.
+- Not the default — without an explicit request for Cortex colors, use `sl-palette` instead.

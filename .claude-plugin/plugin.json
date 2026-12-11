@@ -1,0 +1,13 @@
+{
+  "name": "sl-skills",
+  "description": "Personal Claude Code skills (HTML documents, slides, diagrams, palettes, prompt rewriting, news briefing, OneNote summaries) and the eli5 and Plain output styles",
+  "author": {
+    "name": "Shenglin Wu"
+  },
+  "homepage": "https://github.com/shenglinwu/claude-code-skills",
+  "repository": "https://github.com/shenglinwu/claude-code-skills",
+  "outputStyles": [
+    "./output-styles/eli5/eli5.md",
+    "./output-styles/plain/Plain.md"
+  ]
+}

@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   NICE-DOCUMENT: A4 white paper / report design system.
-   Colours from nice-palette. Edit :root tokens to re-theme.
+   SL-DOCUMENT: A4 white paper / report design system.
+   Colours from sl-palette. Edit :root tokens to re-theme.
    ========================================================== */
 
 /* === 1. TOKENS === */
@@ -192,7 +192,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: rgba(var(--m
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--accent-mid); color: var(--paper); font-size: 8pt; font-weight: 700; display: grid; place-items: center; }
 
 /* === 7. STATS AND CARDS === */
-/* Stat tile: the whole tile is tinted in its tone (nice-presentation key-number block); number and caps label in the tone's -ink */
+/* Stat tile: the whole tile is tinted in its tone (sl-presentation key-number block); number and caps label in the tone's -ink */
 .stat { background: rgba(var(--tone-rgb, var(--mid-rgb)),0.11); border-radius: var(--r); padding: 6mm 4mm 5.5mm; text-align: center; display: flex; flex-direction: column; justify-content: center; }
 .stat-v { font-size: 25pt; font-weight: 800; color: var(--tone-ink, var(--accent)); line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
 .stat-k { margin-top: 2.5mm; font-size: var(--fs-small); font-weight: 700; color: var(--tone-ink, var(--accent)); line-height: 1.35; }
@@ -202,7 +202,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: rgba(var(--m
 .stat.hl :is(.stat-v, .stat-k) { color: var(--paper); }
 .stat.hl .stat-d { color: rgba(var(--paper-rgb),0.82); }
 
-/* Card: soft tone tint, solid icon circle with a white ring and soft shadow (nice-presentation infographic style) */
+/* Card: soft tone tint, solid icon circle with a white ring and soft shadow (sl-presentation infographic style) */
 .card { background: rgba(var(--tone-rgb, var(--mid-rgb)),0.07); border-radius: var(--r); padding: 5.5mm 5mm; }
 .card.hl { background: rgba(var(--tone-rgb, var(--mid-rgb)),0.15); }
 .card-icon { width: 11mm; height: 11mm; border-radius: 50%; background: var(--tone, var(--accent-mid)); color: var(--paper); border: 0.9mm solid var(--paper); box-shadow: 0 1.2mm 3mm rgba(var(--ink-rgb),0.16); display: flex; align-items: center; justify-content: center; margin-bottom: 3mm; }
@@ -1031,7 +1031,7 @@ html:not(.paged) .nd-side-btn:active { transform: scale(0.94); }
     document.querySelectorAll('.toc a').forEach(function (a) {
       var href = a.getAttribute('href') || '', id = href.charAt(0) === '#' ? decodeURIComponent(href.slice(1)) : '';
       var target = id && document.getElementById(id), page = target && target.closest('.page');
-      if (!page) { broken.push(href); a.classList.add('nd-over'); console.warn('nice-document: contents link has no target:', href); return; }
+      if (!page) { broken.push(href); a.classList.add('nd-over'); console.warn('sl-document: contents link has no target:', href); return; }
       var num = a.querySelector('.toc-p'); if (num) num.textContent = pages.indexOf(page) + 1;
     });
     root.dataset.badlinks = broken.length;
@@ -1052,7 +1052,7 @@ html:not(.paged) .nd-side-btn:active { transform: scale(0.94); }
         var clipped = el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible' && el.tagName !== 'svg';
         if (spills || clipped) {
           var top = el; while (top.parentElement && top.parentElement !== area) top = top.parentElement;
-          if (bad.indexOf(top) < 0) { bad.push(top); top.classList.add('nd-over'); console.warn('nice-document overflow on page ' + (i + 1) + ':', top); }
+          if (bad.indexOf(top) < 0) { bad.push(top); top.classList.add('nd-over'); console.warn('sl-document overflow on page ' + (i + 1) + ':', top); }
         }
       });
     });
@@ -1063,7 +1063,7 @@ html:not(.paged) .nd-side-btn:active { transform: scale(0.94); }
       var cs = getComputedStyle(area), kids = Array.prototype.slice.call(area.children);
       var avail = area.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       var used = kids.reduce(function (t, k) { return t + k.getBoundingClientRect().height; }, 0) + Math.max(0, kids.length - 1) * (parseFloat(cs.rowGap) || 0);
-      if (used / avail < 0.7 && !page.classList.contains('last')) { thin.push((i + 1) + ':' + Math.round(used / avail * 100) + '%'); console.warn('nice-document: page ' + (i + 1) + ' is only ' + Math.round(used / avail * 100) + '% full'); }
+      if (used / avail < 0.7 && !page.classList.contains('last')) { thin.push((i + 1) + ':' + Math.round(used / avail * 100) + '%'); console.warn('sl-document: page ' + (i + 1) + ' is only ' + Math.round(used / avail * 100) + '% full'); }
     });
     document.documentElement.dataset.underfilled = thin.join(',');
     if (!wasPaged) root.classList.remove('paged');

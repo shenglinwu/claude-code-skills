@@ -1,15 +1,14 @@
 import colorsys, sys
 PRESETS = {'steel-blue': '#4682B4', 'blue-green': '#0D98BA', 'teal': '#2A9D8F', 'plum': '#9A4A9A', 'amber': '#C27530'}
-# Full nice-palette palettes: a base colour plus three side colours that fill the
+# Full sl-palette palettes: a base colour plus three side colours that fill the
 # orange / grape / mint slots. Orange stays "warning" and mint stays "success".
+# A slot is a fill hex or a (fill, ink) pair; without an ink it is derived from the fill.
 # Any other name or hex gets the blue-green side colours (BASE_SIDES).
 BASE_SIDES = {'orange': ('#FF8C00', '#9B5500'), 'grape': ('#6F2DA8', '#6F2DA8'), 'mint': ('#00AB78', '#007653')}
 PALETTES = {
-    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': '#8A5A8C', 'mint': '#2E8B6E'}),
-    'natural': ('#6C838B', {'orange': '#C7901E', 'grape': '#9E6D70', 'mint': '#3D8B5A'}),
+    'galaxy':  ('#324856', {'orange': '#D18237', 'grape': ('#8A5A8C', '#74497A'), 'mint': ('#2E8B6E', '#226B55')}),
+    'natural': ('#6C838B', {'orange': ('#C7901E', '#8A6010'), 'grape': '#9E6D70', 'mint': ('#3D8B5A', '#2F6E47')}),
 }
-# Approved -ink (text) colours, used instead of the computed ones. Slots not listed here are darkened until readable.
-INKS = {'#8A5A8C': '#74497A', '#2E8B6E': '#226B55', '#C7901E': '#8A6010', '#3D8B5A': '#2F6E47'}
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def hx(c): return '#%02X%02X%02X' % tuple(round(max(0, min(255, v))) for v in c)
 def mix(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
@@ -25,13 +24,16 @@ def slots(name, bg):
         for slot, (h, ink) in BASE_SIDES.items():
             out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {ink};')
         return out
-    for slot, h in PALETTES[name.lower()][1].items():
-        ink = rgb(INKS.get(h.upper(), h))
-        while contrast(ink, bg) < 4.5: ink = tuple(v * 0.95 for v in ink)  # readable text on bg
+    for slot, v in PALETTES[name.lower()][1].items():
+        h, fixed = v if isinstance(v, tuple) else (v, None)   # (fill, hand-set ink) or fill only
+        ink = rgb(fixed or h)
+        while contrast(ink, bg) < 4.5: ink = tuple(c * 0.95 for c in ink)  # readable text on bg
         out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {hx(ink)};')
     return out
-def palette(base):
-    base = rgb(base_hex(base))
+# Hand-set values for named palettes whose sl-palette design fixes them exactly
+OVERRIDES = {'galaxy': {'--paper': '#F5F7F8', '--rule': '#DCE1E4'}}
+def palette(name):
+    base = rgb(base_hex(name))
     H, L, S = colorsys.rgb_to_hls(*(v / 255 for v in base))
     W = (255, 255, 255)
     bg = mix(W, base, 0.12)
@@ -44,13 +46,15 @@ def palette(base):
         '--ink': hx(ink), '--text-1': hx(ink),
         '--text-2': hx(hsl(H, min(S, 0.26), 0.31)), '--text-3': hx(hsl(H, min(S, 0.15), 0.50)),
         '--letterbox': hx(mix(W, base, 0.25)),
+        '--paper': hx(mix(W, base, 0.045)),          # slide paper: tinted off-white, never pure white
+        '--surface-2': hx(mix(W, base, 0.015)),      # light tile surface
+        '--rule': hx(mix(W, base, 0.165)),           # 1px frames and row lines
     }
-    # Dark blocks (bands, table headers, quotes, banners) use a soft gray, not near-black ink
-    dark = hsl(H, min(S, 0.10), 0.33)
-    on_dark = rgb(t['--accent-light'])
-    while contrast(on_dark, dark) < 4.5: on_dark = mix(on_dark, W, 0.08)  # accent text readable on gray
-    t['--dark'] = hx(dark); t['--on-dark'] = hx(on_dark)
-    for k, src in (('--accent-rgb', '--accent'), ('--mid-rgb', '--accent-mid'), ('--light-rgb', '--accent-light'), ('--ink-rgb', '--ink'), ('--dark-rgb', '--dark')):
+    t.update(OVERRIDES.get(name.lower(), {}))
+    field = base                                       # base-colour field: light text must read on it
+    while contrast(rgb(t['--paper']), field) < 4.5: field = tuple(v * 0.95 for v in field)
+    t['--field'] = hx(field)
+    for k, src in (('--accent-rgb', '--accent'), ('--mid-rgb', '--accent-mid'), ('--light-rgb', '--accent-light'), ('--ink-rgb', '--ink'), ('--paper-rgb', '--paper'), ('--field-rgb', '--field')):
         t[k] = ','.join(map(str, rgb(t[src])))
     shell = hx(mix(W, hsl(H, min(S, 0.2), 0.6), 0.55))
     return t, shell

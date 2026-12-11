@@ -1,9 +1,9 @@
 ---
-name: "nice-presentation"
+name: "sl-presentation"
 description: "Create calm, editorial HTML slide decks: galaxy palette by default (slate base with ochre, plum and green side colours), DM Sans throughout with bold titles and big tabular numbers, DM Mono for code, soft tinted tiles, 16:9 stage. Optional argument: base colour hex or palette name (galaxy, blue-green, steel-blue, natural, ...)."
 ---
 
-# Nice Presentation
+# SL Presentation
 
 Generates single-file, zero-dependency HTML presentations that all share one design system: paper tinted with the base colour (galaxy paper `#F5F7F8`, slate base `#324856` by default), **DM Sans** throughout (700 for slide titles, 800 for big numbers, 400 to 500 for body text), DM Mono only for code, a base-colour field on the title and section slides, a faint noise texture, and slow "silk" easing (`cubic-bezier(0.16,1,0.3,1)`).
 
@@ -109,11 +109,11 @@ await pg.pdf(path=out_pdf, width='1920px', height='1080px', print_background=Tru
 ```
 
 ## Colour system
-The colours come from the **nice-palette** skill, the user's default theme. The Base CSS below already contains its values. If nice-palette is available and its values differ (it was updated later), its colours win: copy its base and side-colour values over the matching `:root` tokens here.
+The colours come from the **sl-palette** skill, the user's default theme. The Base CSS below already contains its values. If sl-palette is available and its values differ (it was updated later), its colours win: copy its base and side-colour values over the matching `:root` tokens here.
 
 Two layers of colour:
 - **Base colour** (galaxy slate `#324856` by default) is the structure: the `--field` surfaces (title-slide field, section and dark slides, featured card, CTA box), buttons, navigation and links. Never put side colours on these.
-- **Side colours** decorate repeated items. A deck uses **at most four colours in total: the base colour plus three side colours**, held in three slots named orange, grape and mint. In the default galaxy palette the slots hold Ochre `#D18237` (orange slot), Plum `#8A5A8C` (grape slot) and Green `#2E8B6E` (mint slot); in blue-green they hold Dark Orange `#FF8C00`, Grape `#6F2DA8` and Mint `#00AB78`. nice-palette also defines gold and amber brown; this skill does not use them. Cinnabar `#E34234` is the one exception: it marks failed, negative or high-risk status only (`.pill.red`, `.bad`) and never decorates items. Neutrals (white, `--ink`, the text grays and Metallic Gray `#999B9B` for inactive items) do not count as colours. Each side colour has a `-ink` shade that is readable as text on the light backgrounds. Components use the exact colour for fills and the `-ink` shade for text.
+- **Side colours** decorate repeated items. A deck uses **at most four colours in total: the base colour plus three side colours**, held in three slots named orange, grape and mint. In the default galaxy palette the slots hold Ochre `#D18237` (orange slot), Plum `#8A5A8C` (grape slot) and Green `#2E8B6E` (mint slot); in blue-green they hold Dark Orange `#FF8C00`, Grape `#6F2DA8` and Mint `#00AB78`. sl-palette also defines gold and amber brown; this skill does not use them. Cinnabar `#E34234` is the one exception: it marks failed, negative or high-risk status only (`.pill.red`, `.bad`) and never decorates items. Neutrals (white, `--ink`, the text grays and Metallic Gray `#999B9B` for inactive items) do not count as colours. Each side colour has a `-ink` shade that is readable as text on the light backgrounds. Components use the exact colour for fills and the `-ink` shade for text.
 
 How items get a colour:
 - **Automatic.** Children of `.stats`, `.grid-2/3/4`, `.wave`, `.quotes`, `.checklist`, `.tags`, `.mini-stats`, `.fv-row`, `.ticker-track`, `.points`, `.hbars`, `.meters`, `.process`, `.tree-kids` and table rows (`.data > tbody`) cycle base → orange → grape → mint, then repeat. This colours stat blocks, card columns and icon circles, check circles, point and timeline circles, bars, meters, process rings, tree nodes, table row dots, quote marks and avatars, highlighted tags, mini-stat tints and progress fills. Every item shows its colour as a light tint of its tile and in its `-ink` title colour, never as an edge or bar. Donut segments and line series take an explicit `.tone-*` each, matching their callout or legend key.
@@ -125,11 +125,11 @@ How items get a colour:
 Keep it calm: never more than four colours, base plus orange, grape and mint, on any slide or in the deck as a whole. The only exception is cinnabar red on failed or negative status marks. Don't add colours to body text or headlines.
 
 ## Palette argument
-The skill takes one optional argument: a **base colour** or a **named palette**, either a hex code or a preset name. Examples: `/nice-presentation #0D98BA`, `/nice-presentation blue-green`, or in prose ("use blue-green #0D98BA"). With no argument, use the default galaxy palette that is already in the Base CSS.
+The skill takes one optional argument: a **base colour** or a **named palette**, either a hex code or a preset name. Examples: `/sl-presentation #0D98BA`, `/sl-presentation blue-green`, or in prose ("use blue-green #0D98BA"). With no argument, use the default galaxy palette that is already in the Base CSS.
 
 Presets: `galaxy` #324856 (default, own side colours) · `natural` #6C838B (own side colours) · `blue-green` #0D98BA · `steel-blue` #4682B4 · `teal` #2A9D8F (original ClearWave) · `plum` #9A4A9A · `amber` #C27530. Any other hex is accepted.
 
-The script always prints the three side-colour lines too (`--c-orange`, `--c-grape`, `--c-mint`); paste them over the same lines in `:root`. Galaxy and natural (from nice-palette) put their own colours in these slots. Every other preset or hex gets the blue-green side colours: dark orange `#FF8C00`, grape `#6F2DA8`, mint `#00AB78`. The class names stay the same, so `.tone-orange` simply shows the palette's colour in that slot:
+The script always prints the three side-colour lines too (`--c-orange`, `--c-grape`, `--c-mint`); paste them over the same lines in `:root`. Galaxy and natural (from sl-palette) put their own colours in these slots. Every other preset or hex gets the blue-green side colours: dark orange `#FF8C00`, grape `#6F2DA8`, mint `#00AB78`. The class names stay the same, so `.tone-orange` simply shows the palette's colour in that slot:
 
 | Slot (class) | Meaning | Galaxy | Natural |
 |---|---|---|---|
@@ -145,7 +145,7 @@ The base colour becomes `--accent-mid`. Everything else is derived from it: a da
 ```python
 import colorsys, sys
 PRESETS = {'steel-blue': '#4682B4', 'blue-green': '#0D98BA', 'teal': '#2A9D8F', 'plum': '#9A4A9A', 'amber': '#C27530'}
-# Full nice-palette palettes: a base colour plus three side colours that fill the
+# Full sl-palette palettes: a base colour plus three side colours that fill the
 # orange / grape / mint slots. Orange stays "warning" and mint stays "success".
 # A slot is a fill hex or a (fill, ink) pair; without an ink it is derived from the fill.
 # Any other name or hex gets the blue-green side colours (BASE_SIDES).
@@ -175,7 +175,7 @@ def slots(name, bg):
         while contrast(ink, bg) < 4.5: ink = tuple(c * 0.95 for c in ink)  # readable text on bg
         out.append(f'  --c-{slot}: {h}; --c-{slot}-rgb: {",".join(map(str, rgb(h)))}; --c-{slot}-ink: {hx(ink)};')
     return out
-# Hand-set values for named palettes whose nice-palette design fixes them exactly
+# Hand-set values for named palettes whose sl-palette design fixes them exactly
 OVERRIDES = {'galaxy': {'--paper': '#F5F7F8', '--rule': '#DCE1E4'}}
 def palette(name):
     base = rgb(base_hex(name))
@@ -714,7 +714,7 @@ Change `<title>`. Then the Base CSS goes inside `<style>`.
 
 ```css
 /* ==========================================================
-   NICE-PRESENTATION — ClearWave design system on a fixed
+   SL-PRESENTATION — ClearWave design system on a fixed
    1920×1080 stage. Edit :root tokens to re-theme the deck.
    ========================================================== */
 
@@ -1445,7 +1445,7 @@ Change the `deck-logo` text. Slides follow directly after the `deck-dots` nav.
 </div>
 <script>
 /* ==========================================================
-   NICE-PRESENTATION CONTROLLER
+   SL-PRESENTATION CONTROLLER
    Stage scaling · navigation · reveal/counters · FAQ ·
    phone carousel · inline editing (E) · fullscreen (F)
    ========================================================== */
@@ -1573,7 +1573,7 @@ Change the `deck-logo` text. Slides follow directly after the `deck-dots` nav.
   const toggleBtn = document.getElementById('editToggle');
   const hotzone = document.querySelector('.edit-hotzone');
   const toast = document.getElementById('editToast');
-  const storeKey = 'nice-presentation:' + location.pathname;
+  const storeKey = 'sl-presentation:' + location.pathname;
   function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('show'), 1800); }
   function toggleEdit() {
     editing = !editing;
