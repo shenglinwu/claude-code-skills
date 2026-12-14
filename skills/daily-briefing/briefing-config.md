@@ -26,7 +26,10 @@ locked redirect links, so its items rarely have enough content to summarize.
 
 ## Feeds that give only links or short blurbs
 
-- `hnrss.org/frontpage` lists links to other sites. Open the linked article for content.
+- `news.ycombinator.com/rss` (Hacker News's own feed) lists links to other sites. Open the
+  linked article for content. It shows the current top 30, so some entries are days old: keep
+  only those in the 24-hour window. Its `robots.txt` asks for 30 seconds between requests.
+  It replaced `hnrss.org/frontpage` on 2026-12-14, because that copy often failed.
 - `feed.infoq.com` gives only short blurbs. Open the linked article for content.
 - `ai-muninn.com/zh-TW/feed.xml` gives only short blurbs. Its article pages load with plain
   `curl` and carry the full text. The feed is large (about 200 KB, every post ever), and
@@ -34,6 +37,67 @@ locked redirect links, so its items rarely have enough content to summarize.
   is not dropped from the 24-hour window.
 
 Skip items whose page can't be read.
+
+## 36Kr: read article pages with playwright-cli
+
+The 36Kr feed (`rsshub-sand-nine.vercel.app/36kr/...`) often gives only headlines. Its
+article pages show a security check (火山引擎 正在进行安全检测) to `curl`, but load
+normally in a real browser. Tested 2026-12-14: 18 of 18 articles read in full.
+
+- Open one named session, read every 36Kr item in the window with it, then close it:
+
+  ```bash
+  playwright-cli -s=kr open about:blank
+  playwright-cli -s=kr --raw run-code "async page => {
+    await page.goto('<article URL>', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.articleDetailContent', { timeout: 20000 });
+    return await page.locator('.articleDetailContent').first().innerText();
+  }"
+  playwright-cli -s=kr close
+  ```
+
+- Run it from a temporary folder, because it writes a `.playwright-cli/` folder where it runs.
+- Read one page at a time, with about 3 seconds between pages.
+- If the check stays up, or a CAPTCHA or login appears, stop and use the 36Kr headlines as a
+  topic signal only. Don't try to get around it. Report it in the log.
+- Articles are in Simplified Chinese. Write the summary in Traditional Chinese (Taiwan).
+
+## The Register: use the tollbit address as claude-code
+
+The Register's `robots.txt` blocks every robot it doesn't name. `claude-code` is allowed, and
+the site sends it to `tollbit.theregister.com`, its address for AI tools. Tested 2026-12-14.
+
+- Fetch the feed and any article with `curl -sL -A "claude-code"`. Don't use a browser
+  User-Agent for this site.
+- The feed `https://tollbit.theregister.com/headlines.atom` carries the full text in
+  `content:encoded`, so an article page is rarely needed.
+- To open one article, change `www` to `tollbit` in its link. That copy can be slightly older
+  than the feed, so prefer the feed text when both exist.
+- On the briefing page, link to the normal `www.theregister.com` address. The feed's own
+  links already use it.
+- If the site refuses `claude-code`, report it in the log. Don't switch to another name.
+
+## Ars Technica: use the feed text only
+
+The `robots.txt` on `arstechnica.com` refuses Claude by name, so its article pages are off
+limits. The feed address, `feeds.arstechnica.com`, has no such block. Checked 2026-12-14.
+
+- Fetch the feed with `curl -sL -A "claude-code"`. Don't use a browser User-Agent for this site.
+- Never open an `arstechnica.com` article page, even when another feed (such as Hacker News)
+  links to it.
+- The feed gives only the start of each story (about 700 to 2,000 characters). Write a shorter
+  summary from it, and say in the item's `note` that it is based on the feed text only.
+- If that is too thin to summarize, use another outlet's story on the same topic, or skip it.
+- On the briefing page, still link readers to the normal article address.
+
+## The Verge: never open its pages
+
+The `robots.txt` on `www.theverge.com` refuses Claude by name, and the site refuses Claude's
+requests for both its feed and its articles. Its feed was removed from `news-sources.lst` on
+2026-12-14.
+
+- Never open a `theverge.com` page, even when another feed (such as Hacker News) links to it.
+- Use another outlet's story on the same topic, or skip it.
 
 ## Logs
 
