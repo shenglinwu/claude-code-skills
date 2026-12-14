@@ -12,7 +12,7 @@ A **skill** is a folder of instructions that Claude Code loads when the task mat
 | `skills/arch-flow-explainer/` | arch-flow-explainer | Draws system architecture and call flows as a single self-contained HTML file with an inline SVG picture. |
 | `skills/cortex-palette/` | cortex-palette The older brand colors (Cortex Blue plus named accents). Used only when you ask for Cortex colors by name. `sl-palette` is the default. |
 | `skills/daily-briefing/` | daily-briefing | Reads a list of news feeds, picks 40 tech items from the past 24 hours, summarizes and translates them, and builds one HTML page with the source links. It can also publish that page to Vercel. |
-| `skills/elis/` | elis (explain like I am a student) | Explains a technical topic to an engineer who is new to it, in plain words but with the real technical terms. It teaches like a short training course: the idea before each command, what each step does and why, what you should see, and a recap at the end. Writes a tutorial document with `sl-document` by default, or a slide deck with `sl-presentation` when you ask for a presentation. A different document type or skill you name wins. |
+| `skills/elis/` | elis (explain like I am a student) | Explains a technical topic to an engineer who is new to it, in plain words but with the real technical terms. It teaches like a short training course: the idea before each command, what each step does and why, what you should see, and a recap at the end. Writes a tutorial document with `sl-document` by default, or a slide deck with `sl-presentation` when you ask for a presentation. A different document type or skill you name wins. Before it builds any of these, it runs the `humanizer` skill (English) or the `humanizer-zh-tw` skill (Traditional Chinese) so the text sounds natural. Those two skills are separate plugins, not part of this repository. |
 | `skills/sl-document/` | sl-document | Builds polished A4 documents (white papers, reports, briefs) as one HTML file. On screen it is one long web page with a linked contents list and a contents sidebar that stays in view. A PDF with A4 pages is optional and made only when asked. Uses the sl-palette base color plus orange, grape and mint only, with red kept for problem tags. Ships with a 9-page sample and a small color script. |
 | `skills/sl-palette/` | sl-palette | The default colors for any HTML Claude builds. The default palette is `galaxy`: a slate base color (`#324856`) with ochre, plum and green side colors. You can pick another named palette: `blue-green` (the old default, with mint, orange, cinnabar, gold, grape, amber-brown and gray), `steel-blue`, or `natural` (gray-blue base with amber, mauve, green). |
 | `skills/sl-presentation/` | sl-presentation | Builds colorful 16:9 HTML slide decks in the sl-palette colors. Takes an optional base color or palette name (such as `galaxy` or `natural`), and ships with three sample decks and a small color script. |
@@ -45,8 +45,8 @@ The older folders have their own `README.md` with the details. For `daily-briefi
    sl-presentation ── takes its colors from ─────────────┤
    sl-document ────── takes its colors from ─────────────┘
    cortex-palette ── only when you ask for Cortex colors
-   elis ── document by default ──▶ sl-document
-        └─ presentation ────────▶ sl-presentation
+   elis ──▶ humanizer ── document by default ──▶ sl-document
+                     └── presentation ─────────▶ sl-presentation
    daily-briefing ── works on its own, can publish to Vercel
    summarize-to-onenote ── writes with elis rules ──▶ OneNote page
 ```

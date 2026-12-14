@@ -53,11 +53,27 @@ Every output is a short training course for a junior engineer, not a command pla
 - **Keep the commands, but make them simpler.** Use the real commands, trimmed to what the lesson needs: split a long one-liner into steps, and leave out flags and pipes that only change how the output looks. Explain any part that is not obvious. Never change what a command does, or a name or value that a later step depends on, to make it shorter.
 - **Recap and next.** End with a short summary of what was learned and what to learn next.
 
+## Step 4: Humanize the text
+
+Do this for every output type (tutorial document, slide deck, cheatsheet, and the rest), before you build it with any skill. First write the full text as a Markdown draft in a temporary file: headings, paragraphs, lists, tables, captions, diagram labels, and slide text. Then run the skill that matches the output language on that draft:
+
+| Output language | Skill |
+|---|---|
+| English | humanizer skill |
+| Traditional Chinese | humanizer-zh-tw skill |
+| Any other language | Skip this step |
+
+- Change only the prose. Keep code, commands, expected output, technical terms, names, numbers, and links exactly as they are.
+- The rules in this file win over the humanizer skill. Keep the short definitions, the sentence that opens each part, the step-by-step explanations, and the recap, even if it marks them as filler.
+- Use only its final text. If it leaves a "source needed" mark (such as 〔需查證來源〕), check the fact and fix or remove it before you build.
+- Build from the humanized text. Do not rewrite it while you build. If you must add new prose, humanize that too.
+- If the skill is not installed, tell the user and build without it.
+
 ## Output type and skill
 
 By default, write a step-by-step tutorial document: an HTML page that reads from top to bottom like a training course. Build it with the sl-document skill, then give the user the link.
 
-Pick the output type and the skill that builds it:
+Pick the output type and the skill that builds it. Humanize the text (Step 4) before you build any of them:
 
 | The user asks for | Output | Build it with |
 |---|---|---|
