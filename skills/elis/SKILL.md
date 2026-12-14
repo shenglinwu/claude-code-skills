@@ -1,6 +1,6 @@
 ---
 name: elis
-description: Explain like I am a student (elis). Explain a technical topic to an engineer who is new to it, as a short training course, keeping real technical terms and no everyday-life analogies. Use for /elis <topic>, or "explain X to an engineer", "engineer-level intro to X".
+description: Explain like I am a student (elis). Explain a technical topic to an engineer who is new to it, as a short training course, keeping real technical terms and no everyday-life analogies. Use for /elis TOPIC, or "explain X to an engineer", "engineer-level intro to X".
 argument-hint: "<topic>"
 ---
 

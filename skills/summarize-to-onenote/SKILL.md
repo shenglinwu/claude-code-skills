@@ -1,6 +1,6 @@
 ---
 name: summarize-to-onenote
-description: Read a web article from a link, write an /elis-style summary, and save it as a new OneNote page (default Shenglin Notebook, Summary section) with the user's fonts and spacing. Use for /summarize-to-onenote <url>, or "summarize this link to OneNote", "save a summary of <url> in OneNote".
+description: Read a web article from a link, write an /elis-style summary, and save it as a new OneNote page (default Shenglin Notebook, Summary section) with the user's fonts and spacing. Use for /summarize-to-onenote URL, or "summarize this link to OneNote", "save a summary of this link in OneNote".
 argument-hint: "<url> [notebook=<name>] [section=<name>] [language=<language>]"
 ---
 
