@@ -101,7 +101,7 @@ Do not print the optimized prompt until the answers are in. Keep these clarifyin
 
 ## Step 4: Ask what to do next (same turn)
 
-First print the full optimized prompt as your visible reply text, so the user can read it before deciding. Do not skip it, shorten it, or put it only inside a tool call. Only after the prompt is printed, call the `AskUserQuestion` tool with these four options: "Yes, execute it", "Save for next prompt", "Edit for next prompt", and "No, just keep the prompt". The question dialog can hide text printed earlier in the turn, so also put the full optimized prompt in the `preview` field of each option.
+First print the full optimized prompt as your visible reply text, so the user can read it before deciding. Do not skip it, shorten it, or put it only inside a tool call. Only after the prompt is printed, call the `AskUserQuestion` tool with these four options: "Yes, execute it", "Save for next prompt", "Edit for next prompt", and "No, just keep the prompt". Give each option only a `label` and a short `description`, and keep the prompt text out of the tool call: the dialog can reject a `preview` field, and a long prompt copied into the call can break its JSON input. The dialog can hide text printed earlier in the turn, so say in the question that the prompt is printed above.
 
 Printing the prompt does not end the turn. Without this call the user has no way to say "run it", so a run that stops after step 3 has failed even if the prompt is perfect. Use the tool itself rather than a plain-text question, and call it in this turn rather than the next.
 
