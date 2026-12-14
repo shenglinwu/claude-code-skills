@@ -43,7 +43,7 @@ About the starter feed list:
 
 ### 1. Read the feeds
 
-Read every feed in `news-sources.lst`. Use whatever fetch tool the environment has. If the shell has network access, `curl` with a browser User-Agent works too.
+Read every feed in `news-sources.lst`. Use whatever fetch tool the environment has. If the shell has network access, `curl` with a browser User-Agent works too, except for sites where `briefing-config.md` names another User-Agent or says not to open the pages. Those per-site rules come first, in every step.
 
 - Long feeds come back cut off. Keep reading at later offsets until you reach items older than the window, or the end of the feed.
 - If a feed fails, try it twice more before giving up.
@@ -77,10 +77,10 @@ Pick from what each story says, not from its headline alone, because a strong st
 Many feed descriptions are too short for a 200–300 word summary.
 
 - Reuse what you read while skimming in step 2. Open the article when the feed text is still thin.
-- When the article page blocks you, check whether the feed itself carries the full text in `content:encoded`. MarkTechPost, Juejin, 36Kr, and CyberQ do, so read the feed rather than the article page for those. Simon Willison's Atom feed carries the full post in its `summary` element.
+- When the article page blocks you, check whether the feed itself carries the full text in `content:encoded`. MarkTechPost, Juejin, and CyberQ do, so read the feed rather than the article page for those. 36Kr's feed often gives only headlines; `briefing-config.md` says how to read its pages. Simon Willison's Atom feed carries the full post in its `summary` element.
 - Simon Willison's feed mixes long posts with short link posts, quotes, and release notes. Merge the short ones into related stories or skip them, rather than giving each its own item.
 - Google News feed links are redirect addresses (`news.google.com/rss/articles/...`) that fetch tools usually can't follow. First look for the same story in the direct feeds. Search for the headline only when the topic is big and no direct feed covers it, and keep it to about 5 searches per run. If you only find coverage from other outlets, use that, and list it as an extra link.
-- The Hacker News front page feed (`hnrss.org/frontpage`) lists links to other sites. Open the linked article for content, and skip items whose page can't be read.
+- The Hacker News front page feed (`news.ycombinator.com/rss`) lists links to other sites. Open the linked article for content, and skip items whose page can't be read.
 - If you can't get enough content, write a shorter summary and say inside the item what it was based on (for example, "based only on the RSS description").
 
 ### 4. Write each item
