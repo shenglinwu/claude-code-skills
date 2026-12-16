@@ -3,6 +3,8 @@
 Settings for the daily-briefing skill. The skill copies this file into the working
 folder on the first run. Edit the copy in the working folder, not this one.
 
+Starter version: 2026-12-16
+
 ## Publishing
 
 - **Vercel project:** daily-briefing
@@ -60,6 +62,8 @@ normally in a real browser. Tested 2026-12-14: 18 of 18 articles read in full.
 - Read one page at a time, with about 3 seconds between pages.
 - If the check stays up, or a CAPTCHA or login appears, stop and use the 36Kr headlines as a
   topic signal only. Don't try to get around it. Report it in the log.
+- If `playwright-cli` is missing, open no 36Kr pages, with any other tool. Use the feed text
+  when an item has some; otherwise use its headline as a topic signal only.
 - Articles are in Simplified Chinese. Write the summary in Traditional Chinese (Taiwan).
 
 ## The Register: use the tollbit address as claude-code
@@ -103,3 +107,14 @@ requests for both its feed and its articles. Its feed was removed from `news-sou
 
 Write feed status, failures, and length-check results to `briefing-YYYY-MM-DD.log`
 in the working folder. Don't put a 來源說明 section in the HTML page.
+
+## Dropped feeds
+
+Feeds that were removed from the starter `news-sources.lst`. If a working copy still lists
+one, skip it.
+
+- `https://www.theverge.com/rss/index.xml`: the site refuses Claude (removed 2026-12-14).
+- `https://www.theregister.com/headlines.atom`: refuses unnamed robots; replaced by
+  `https://tollbit.theregister.com/headlines.atom` (2026-12-14).
+- `https://hnrss.org/frontpage`: often failed; replaced by `https://news.ycombinator.com/rss`
+  (2026-12-14).
